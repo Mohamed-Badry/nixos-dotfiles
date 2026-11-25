@@ -17,6 +17,8 @@ in
   toggle-scratchpad = callPackage ./scripts/toggle-scratchpad.nix { };
   obs-toggle-record = callPackage ./scripts/obs-toggle-record.nix { };
   jj-status = callPackage ./scripts/jj-status.nix { };
+  zellij-agent = callPackage ./scripts/zellij-agent.nix { };
+  helix-wrapped = callPackage ./scripts/helix-wrapped.nix { };
   yt-dlp-wrapped = callPackage ./scripts/yt-dlp-wrapped.nix { };
   asus-profile-switch = callPackage ./scripts/asus/profile-switch.nix { };
   asus-aura-sync = callPackage ./scripts/asus/aura-sync.nix { };

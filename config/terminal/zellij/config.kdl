@@ -269,9 +269,14 @@ keybinds clear-defaults=true {
 plugins {
     about location="zellij:about"
     autolock location="file:~/.config/zellij/plugins/zellij-autolock.wasm" {
-        triggers "hx|helix|antigravity|agy|codex|opencode|opencode2|rtk|nvim|vim|git|fzf"
+        triggers "hx|helix|antigravity|agy|codex|opencode|opencode2|zellij-agent|rtk|nvim|vim|git|fzf"
         reaction_seconds "0.3"
         print_to_log false
+    }
+    attention location="file:~/.config/zellij/plugins/zellij-attention.wasm" {
+        enabled "true"
+        waiting_icon "󰔟"
+        completed_icon "󰄬"
     }
     compact-bar location="zellij:compact-bar" {
         tooltip "F2"
@@ -293,6 +298,7 @@ plugins {
 // Plugins to load in the background when a new session starts
 load_plugins {
     autolock
+    attention
 }
 web_client {
     font "monospace"
@@ -557,3 +563,4 @@ show_startup_tips false
 // can be useful for removing wrappers around commands
 // Note: be sure to escape backslashes and similar characters properly
 // post_command_discovery_hook "echo $RESURRECT_COMMAND | sed <your_regex_here>"
+post_command_discovery_hook "zellij-agent resurrect"

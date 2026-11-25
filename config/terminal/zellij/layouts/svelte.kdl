@@ -73,7 +73,7 @@ layout {
     tab name="Agents" {
         pane split_direction="horizontal" {
             pane name="Gemini"
-            pane name="Codex" size="50%"
+            pane name="OpenCode" size="50%"
         }
     }
 }

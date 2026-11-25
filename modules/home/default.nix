@@ -6,6 +6,7 @@
     ./programs/vcs.nix
     ./programs/shell.nix
     ./programs/terminal.nix
+    ./programs/agents.nix
     ./programs/apps.nix
     ./programs/thunar.nix
     ./programs/media.nix
