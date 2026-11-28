@@ -78,7 +78,7 @@
     ];
 
     file.".cargo/config.toml" = {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/cargo/config.toml";
+      source = config.lib.my.dotfile "cargo/config.toml";
       force = true;
     };
 

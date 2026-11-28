@@ -20,7 +20,6 @@
   };
 
   xdg.configFile = {
-    "btop/btop.conf".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/btop/btop.conf";
+    "btop/btop.conf".source = config.lib.my.dotfile "btop/btop.conf";
   };
 }

@@ -7,8 +7,7 @@
 {
   home.packages = [ pkgs.rmpc ];
 
-  xdg.configFile."rmpc".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/rmpc";
+  xdg.configFile."rmpc".source = config.lib.my.dotfile "rmpc";
 
   services.mpd = {
     enable = true;

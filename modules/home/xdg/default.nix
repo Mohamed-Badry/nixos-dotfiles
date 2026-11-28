@@ -92,10 +92,8 @@
     };
 
     configFile = {
-      "Code/User/settings.json".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/vscode/settings.json";
-      "Code/User/keybindings.json".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/vscode/keybindings.json";
+      "Code/User/settings.json".source = config.lib.my.dotfile "vscode/settings.json";
+      "Code/User/keybindings.json".source = config.lib.my.dotfile "vscode/keybindings.json";
     };
   };
 }

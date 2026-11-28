@@ -74,9 +74,8 @@
           fullName ? username,
           email ? null,
         }:
-        nixpkgs.lib.nixosSystem {
-          inherit system;
-          specialArgs = {
+        let
+          commonArgs = {
             inherit
               email
               fullName
@@ -85,6 +84,10 @@
               username
               ;
           };
+        in
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = commonArgs;
           modules = [
             {
               nixpkgs.overlays = [ (import ./overlays) ];
@@ -98,20 +101,21 @@
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 backupFileExtension = "backup";
-                extraSpecialArgs = {
-                  inherit
-                    email
-                    fullName
-                    inputs
-                    hostname
-                    username
-                    ;
-                };
+                extraSpecialArgs = commonArgs;
                 users.${username} = import ./modules/home;
               };
             }
           ];
         };
+
+      mkTemplate = name: title: description: {
+        path = ./templates/${name};
+        inherit description;
+        welcomeText = ''
+          # ${title}
+          Run `direnv allow` to activate, then `just --list` for commands.
+        '';
+      };
     in
     {
       nixosConfigurations = nixpkgs.lib.mapAttrs mkHost hosts;
@@ -140,38 +144,12 @@
       );
 
       templates = {
-        python = {
-          path = ./templates/python;
-          description = "Python dev environment (uv + ruff + ty)";
-          welcomeText = ''
-            # Python environment ready
-            Run `direnv allow` to activate, then `just --list` for commands.
-          '';
-        };
-        web = {
-          path = ./templates/web;
-          description = "Web dev environment (Bun + SvelteKit + Biome)";
-          welcomeText = ''
-            # Web environment ready
-            Run `direnv allow` to activate, then `just --list` for commands.
-          '';
-        };
-        rust = {
-          path = ./templates/rust;
-          description = "Rust dev environment (stable toolchain + cargo extras)";
-          welcomeText = ''
-            # Rust environment ready
-            Run `direnv allow` to activate, then `just --list` for commands.
-          '';
-        };
-        typst = {
-          path = ./templates/typst;
-          description = "Typst document authoring (typst + tinymist)";
-          welcomeText = ''
-            # Typst environment ready
-            Run `direnv allow` to activate, then `just --list` for commands.
-          '';
-        };
+        python = mkTemplate "python" "Python environment ready" "Python dev environment (uv + ruff + ty)";
+        web = mkTemplate "web" "Web environment ready" "Web dev environment (Bun + SvelteKit + Biome)";
+        rust =
+          mkTemplate "rust" "Rust environment ready"
+            "Rust dev environment (stable toolchain + cargo extras)";
+        typst = mkTemplate "typst" "Typst environment ready" "Typst document authoring (typst + tinymist)";
       };
     };
 }

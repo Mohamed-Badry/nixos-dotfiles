@@ -32,19 +32,15 @@
     };
 
     configFile = {
-      "wezterm/wezterm.lua".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/terminal/wezterm/wezterm.lua";
+      "wezterm/wezterm.lua".source = config.lib.my.dotfile "terminal/wezterm/wezterm.lua";
 
       "helix/config.toml".source = ../../../config/terminal/helix/config.toml;
       "helix/languages.toml".source = ../../../config/terminal/helix/languages.toml;
       "helix/themes/cosmic_red.toml".source = ../../../config/terminal/helix/themes/cosmic_red.toml;
 
-      "zellij/config.kdl".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/terminal/zellij/config.kdl";
-      "zellij/themes".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/terminal/zellij/themes";
-      "zellij/layouts".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/terminal/zellij/layouts";
+      "zellij/config.kdl".source = config.lib.my.dotfile "terminal/zellij/config.kdl";
+      "zellij/themes".source = config.lib.my.dotfile "terminal/zellij/themes";
+      "zellij/layouts".source = config.lib.my.dotfile "terminal/zellij/layouts";
       "zellij/plugins/zjstatus.wasm".source = pkgs.zellijPlugins.zjstatus;
       "zellij/plugins/zellij-autolock.wasm".source = pkgs.fetchurl {
         url = "https://github.com/fresh2dev/zellij-autolock/releases/download/0.3.0/zellij-autolock.wasm";

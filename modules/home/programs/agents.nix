@@ -60,5 +60,5 @@ in
   };
 
   xdg.configFile."opencode/zellij-agent/tui.js".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/opencode/zellij-agent/tui.js";
+    config.lib.my.dotfile "opencode/zellij-agent/tui.js";
 }

@@ -1,4 +1,4 @@
-{ username, ... }:
+{ config, username, ... }:
 {
   imports = [
     ./desktop/niri.nix
@@ -25,6 +25,10 @@
       VISUAL = "hx";
     };
   };
+
+  lib.my.dotfile =
+    relPath:
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/${relPath}";
 
   programs.home-manager.enable = true;
 }
