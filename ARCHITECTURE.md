@@ -26,14 +26,17 @@ Where things live in this repo, plus custom tweaks and non-default behaviors wor
 │   │   ├── base/                        nix settings, caches, zram swap, core CLI tools
 │   │   ├── desktop/                     Niri, portals, fonts, GVFS, 32-bit graphics
 │   │   └── services/                    PipeWire, keyd, Podman, Espanso, SDDM/Plymouth, responsiveness, v4l2, WARP
-│   └── home/                            Home Manager modules
-│       ├── desktop/                     Niri config/keybinds, Noctalia config
-│       ├── programs/                    shell, terminal, apps, media, Thunar, Git & Jujutsu
-│       ├── services/                    MPD, Espanso link
-│       ├── theme/                       GTK (Rosé Pine), Qt (Kvantum), Bibata cursor
-│       └── xdg/                         desktop entries, default apps, user folders
+│   ├── home/                            Home Manager modules
+│   │   ├── desktop/                     Niri config/keybinds, Noctalia config
+│   │   ├── programs/                    shell, terminal, apps, media, Thunar, Git & Jujutsu
+│   │   ├── services/                    MPD, Espanso link
+│   │   ├── theme/                       GTK (Rosé Pine), Qt (Kvantum), Bibata cursor
+│   │   └── xdg/                         desktop entries, default apps, user folders
+│   └── shared/
+│       └── options.nix                  shared host, hardware, terminal, and shell options
 ├── packages/                            custom packages and scripts (pkgs.myPkgs)
 │   ├── default.nix                      collects everything in packages/
+│   ├── lib.nix                          raise-or-run focus & wrapper helpers
 │   ├── plymouth-theme.nix               Hexa-retro boot splash theme
 │   ├── qylock.nix                       Quickshell lockscreen & SDDM theme
 │   ├── perfmode/                        perfmode power profile daemon
@@ -42,16 +45,17 @@ Where things live in this repo, plus custom tweaks and non-default behaviors wor
 │   ├── zapfast/                         ZapFast WhatsApp client (pre-built binary + window focus)
 │   └── scripts/                         helper scripts for Niri & ASUS hardware
 │       ├── autostart-apps.nix           sets up workspaces and launches ZapFast, Vesktop, Zen
-│       ├── focus-mail.nix               focus/launch Mailspring
-│       ├── focus-zen.nix                focus/launch Zen
+│       ├── helix-wrapped.nix            direnv-aware Helix wrapper
 │       ├── jj-status.nix                Jujutsu prompt/status helper
-│       ├── launch-zen-vesktop.nix       opens Zen + Vesktop tiled together
+│       ├── launch-zen-vesktop.nix       opens Zen + Vesktop together
+│       ├── niri-maximize-or-unfloat.nix unfloats if needed and maximizes column
 │       ├── obs-toggle-record.nix        OBS recording toggle
 │       ├── raise-or-run.nix             focus/minimize toggle helper for app scripts
+│       ├── screenshot-snip.nix          slurp + grim clipboard/Satty snip helper
 │       ├── smart-playerctl.nix          switches & controls active media players
-│       ├── toggle-scratchpad.nix        toggles the Niri scratchpad terminal
 │       ├── yt-dlp-wrapped.nix           audio download helper
-│       └── asus/                        ASUS power profile & keyboard Aura scripts
+│       ├── zellij-agent.nix             Zellij agent session resume & alert helper
+│       └── asus/                        unified `asus-control` CLI & Aura/profile shims
 ├── config/                              plain config files used by Home Manager
 ├── assets/                              screenshots, wallpapers, SDDM video, Plymouth archive
 └── templates/                           project flake templates (Python, Rust, web, Typst)
@@ -65,7 +69,7 @@ Where things live in this repo, plus custom tweaks and non-default behaviors wor
 - **Webcam anti-flicker**: [v4l2.nix](modules/nixos/services/v4l2.nix) installs `v4l-utils` and sets the webcam to 50 Hz (`power_line_frequency=1`) when plugged in and after waking from sleep. Remove `./v4l2.nix` from [services/default.nix](modules/nixos/services/default.nix) to disable it.
 - **Keyboard remaps (`keyd`)**: [keyd.nix](modules/nixos/services/keyd.nix) maps `j+k` to `Esc` and turns a quick tap of the Super key into `Mod+Shift+Space` (bound to the app launcher in [binds.kdl](modules/home/desktop/niri/binds.kdl)) while keeping `Mod+...` shortcuts (`Mod+A` for Control Center, etc.) working normally. Remove `./keyd.nix` from [services/default.nix](modules/nixos/services/default.nix) if keys behave unexpectedly.
 - **Headset mic & noise cancellation**: [pipewire.nix](modules/nixos/services/pipewire.nix) fixes Realtek ALC256 mixer priorities so a plugged-in headset mic is picked over the laptop's built-in mic, and adds a **DeepFilter Noise Cancelled Mic** virtual mic for background noise removal.
-- **ASUS laptop quirks**: [asus.nix](hosts/nixos/hardware/asus.nix) enables `asusd`, disables the `mt7921e` Wi-Fi driver, fixes keyboard backlight keys, and applies a headset mic fix. Skip `hardware/asus.nix` on another laptop.
+- **ASUS laptop quirks**: [asus.nix](hosts/nixos/hardware/asus.nix) enables `asusd`, sets `my.hardware.asus.enable = true`, disables the `mt7921e` Wi-Fi driver, fixes keyboard backlight keys, and enables the ALC256 headset mic fix. Remove `./hardware/asus.nix` from [hosts/nixos/default.nix](hosts/nixos/default.nix) on another laptop to automatically disable ASUS PipeWire and Aura hooks.
 - **32-bit graphics**: Turned on in [modules/nixos/desktop/niri.nix](modules/nixos/desktop/niri.nix) for older Wine/Proton games.
 - **Cloudflare WARP**: Enabled in [warp.nix](modules/nixos/services/warp.nix). You still have to run `warp-cli register` once after a fresh install.
 
@@ -95,12 +99,12 @@ Where things live in this repo, plus custom tweaks and non-default behaviors wor
 
 ### Reusing on Another Machine
 
-Everything under `hosts/nixos/` (plus a few hardware/output names in `modules/` and `config/`) is tied to this laptop. See the [Fresh Install guide in README.md](README.md#fresh-install) for step-by-step instructions; in short, update or remove:
+Everything under `hosts/nixos/` (plus a few hardware/output names in `config/` and Niri) is tied to this laptop. Shared hardware quirks (`my.hardware.asus.enable`, `my.hardware.nvidia.enable`, `my.hardware.intel.enable`), `my.shell.startDir`, and `my.terminal` live in [modules/shared/options.nix](modules/shared/options.nix), so removing `hardware/asus.nix` or `hardware/nvidia.nix` automatically turns off the matching PipeWire, Podman, and Home Manager integrations without editing shared modules. See the [Fresh Install guide in README.md](README.md#fresh-install) for step-by-step instructions; in short, update or remove:
 - `hosts/nixos/hardware-configuration.nix` - regenerate with `nixos-generate-config`
-- `hosts/nixos/storage.nix` - disk UUIDs and Btrfs subvolumes (or remove from `hosts/nixos/default.nix`)
+- `hosts/nixos/storage.nix` & `hosts/nixos/default.nix` - disk UUIDs and Btrfs subvolumes (or remove from `hosts/nixos/default.nix`), plus `my.hardware.intel.enable` and `my.shell.startDir`
 - `hosts/nixos/boot.nix` - `efiSysMountPoint` (`/boot/efi` vs `/boot`)
-- `hosts/nixos/hardware/nvidia.nix` - GPU PCI bus IDs (`lspci`, plus Intel VA-API packages in `modules/nixos/desktop/niri.nix`)
-- `hosts/nixos/hardware/asus.nix` & `modules/nixos/services/pipewire.nix` - ASUS quirks (`mt7921e` blacklist) and ALC256 `ACP_PATHS_DIR` mixer override
+- `hosts/nixos/hardware/nvidia.nix` - GPU PCI bus IDs (`lspci`, or remove from `hosts/nixos/default.nix`)
+- `hosts/nixos/hardware/asus.nix` - ASUS quirks (`mt7921e` blacklist, `asusd`, and `my.hardware.asus.enable`)
 - `config/noctalia/config.toml` & `modules/home/desktop/niri/config.kdl` - monitor (`eDP-1`), battery (`BAT1`), and `~/Pictures/` paths
 - `flake.nix` - `username`, `fullName`, `email` (plus keeping the clone at `~/dotfiles`)
 
@@ -110,9 +114,10 @@ Everything under `hosts/nixos/` (plus a few hardware/output names in `modules/` 
 
 | Item | Location | What it is | How to Update |
 | :--- | :--- | :--- | :--- |
-| **ZapFast** | [packages/zapfast/default.nix](packages/zapfast/default.nix) | Pre-built WhatsApp client | Bump `version` and tarball hash |
-| **Zellij Autolock** | [modules/home/programs/terminal.nix](modules/home/programs/terminal.nix) | Zellij auto-lock plugin | Bump release URL version and `sha256` |
-| **perfmode** | [packages/perfmode/default.nix](packages/perfmode/default.nix) | Power profile daemon | Bump Codeberg commit and tarball hash |
+| **ZapFast** | [packages/zapfast/default.nix](packages/zapfast/default.nix) | Pre-built WhatsApp client | Bump `version` and tarball `hash` |
+| **Zellij Autolock** | [modules/home/programs/terminal.nix](modules/home/programs/terminal.nix) | Zellij auto-lock plugin | Bump release URL version and `hash` |
+| **Zellij Attention** | [modules/home/programs/terminal.nix](modules/home/programs/terminal.nix) | Zellij pane attention plugin | Bump release URL version and `hash` |
+| **perfmode** | [packages/perfmode/default.nix](packages/perfmode/default.nix) | Power profile daemon | Bump Codeberg commit and tarball `hash` |
 | **qylock** | [packages/qylock.nix](packages/qylock.nix) | Quickshell lockscreen & SDDM theme | Bump Git `rev` and `hash` |
-| **Catppuccin Mailspring** | [modules/home/programs/apps.nix](modules/home/programs/apps.nix) | Mailspring Catppuccin theme | Bump GitHub `rev` and `sha256` |
+| **Catppuccin Mailspring** | [modules/home/programs/apps.nix](modules/home/programs/apps.nix) | Mailspring Catppuccin theme | Bump GitHub `rev` and `hash` |
 | **Sekiro GRUB theme** | [hosts/nixos/boot.nix](hosts/nixos/boot.nix) | GRUB boot menu theme | Bump GitHub `rev` and `hash` |
