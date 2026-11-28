@@ -7,7 +7,6 @@ in
 {
   inherit raise-or-run;
   plymouth-theme = callPackage ./plymouth-theme.nix { };
-  inherit (qylock) lock sddmTheme;
   qylock-lock = qylock.lock;
   qylock-sddm-theme = qylock.sddmTheme;
   perfmode = callPackage ./perfmode { };

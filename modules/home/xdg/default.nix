@@ -6,18 +6,6 @@
 {
   xdg = {
     desktopEntries = {
-      mailspring = {
-        name = "Mailspring";
-        genericName = "Mail Client";
-        exec = "mailspring --password-store=gnome-libsecret %U";
-        terminal = false;
-        categories = [
-          "Network"
-          "Email"
-        ];
-        icon = "mailspring";
-      };
-
       helix = {
         name = "Helix";
         genericName = "Text Editor";

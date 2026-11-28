@@ -41,6 +41,5 @@ in
 
   environment.systemPackages = [
     pkgs.myPkgs.qylock-lock
-    pkgs.myPkgs.qylock-sddm-theme
   ];
 }

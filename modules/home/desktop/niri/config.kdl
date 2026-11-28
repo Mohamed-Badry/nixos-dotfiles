@@ -45,8 +45,6 @@ output "eDP-1" {
 }
 
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_RUNTIME_DIR" "DISPLAY" "SSH_AUTH_SOCK" "GNOME_KEYRING_CONTROL"
-spawn-at-startup "gnome-keyring-daemon" "--start" "--components=secrets"
-spawn-at-startup "noctalia"
 spawn-at-startup "niri-float-sticky"
 spawn-at-startup "thunar" "--daemon"
 spawn-at-startup "vesktop" "--start-minimized"

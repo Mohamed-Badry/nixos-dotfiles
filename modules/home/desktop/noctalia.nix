@@ -89,7 +89,6 @@ in
   };
 
   home.packages = [
-    pkgs.myPkgs.asus-aura-sync
     pkgs.pulseaudio
     pkgs.bluez
     pkgs.coreutils

@@ -30,8 +30,6 @@
       };
       interactiveShellInit = ''
         set -gx LS_COLORS "$LS_COLORS:ow=01;34:tw=01;34:"
-        set -gx MPD_HOST "$HOME/.config/mpd/socket"
-        set -gx MPD_PORT ""
 
         set start_dir "/media/${config.home.username}/productivity/Programming"
         if not test -d "$start_dir"
@@ -155,7 +153,6 @@
       enableBashIntegration = true;
       enableFishIntegration = true;
     };
-    btop.enable = true;
     fastfetch.enable = true;
     direnv = {
       enable = true;
