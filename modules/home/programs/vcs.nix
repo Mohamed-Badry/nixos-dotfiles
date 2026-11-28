@@ -84,6 +84,14 @@ in
   };
 
   xdg.configFile."fish/completions/jj.fish".text = ''
+    # Load upstream vendor completions first so this override does not shadow built-in jj subcommands
+    for dir in $fish_complete_path
+      if test "$dir" != "$__fish_config_dir/completions" -a -f "$dir/jj.fish"
+        source "$dir/jj.fish"
+        break
+      end
+    end
+
     complete -c jj -n "__fish_use_subcommand" -f -a "cat" -d "Print file contents with syntax highlighting"
     complete -c jj -n "__fish_seen_subcommand_from cat" -s r -l revision -d "Revision to get file from" -r -f -a "(COMPLETE=fish jj -- jj file show -r "")"
   '';
