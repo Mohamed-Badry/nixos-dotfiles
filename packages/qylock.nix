@@ -1,6 +1,18 @@
-{ pkgs, lib }:
+{
+  lib,
+  stdenvNoCC,
+  fetchgit,
+  runCommand,
+  makeWrapper,
+  gst_all_1,
+  kdePackages,
+  quickshell,
+  psmisc,
+  systemd,
+  coreutils,
+}:
 let
-  src = pkgs.fetchgit {
+  src = fetchgit {
     url = "https://github.com/Darkkal44/qylock.git";
     rev = "f6561e2ceae33f26e5e660742a5df2f725cbe514";
     sparseCheckout = [
@@ -10,7 +22,7 @@ let
     hash = "sha256-CHDVHvXI5uO546+jr94uWFUXH5b2S22PVYWXFhOCw48=";
   };
 
-  swordVideo = pkgs.runCommand "sword-lockscreen-video.mp4" { } ''
+  swordVideo = runCommand "sword-lockscreen-video.mp4" { } ''
     mkdir -p $out
     cp ${../assets/sddm/sword-4k.mp4} $out/bg.mp4
   '';
@@ -46,7 +58,7 @@ let
     }
   '';
 
-  gstreamerPlugins = with pkgs.gst_all_1; [
+  gstreamerPlugins = with gst_all_1; [
     gstreamer
     gst-plugins-base
     gst-plugins-good
@@ -56,21 +68,21 @@ let
   ];
 
   qmlPath = lib.makeSearchPath "lib/qt-6/qml" [
-    pkgs.kdePackages.qt5compat
-    pkgs.kdePackages.qtdeclarative
-    pkgs.kdePackages.qtmultimedia
-    pkgs.kdePackages.qtsvg
+    kdePackages.qt5compat
+    kdePackages.qtdeclarative
+    kdePackages.qtmultimedia
+    kdePackages.qtsvg
   ];
 
   qtPluginPath = lib.makeSearchPath "lib/qt-6/plugins" [
-    pkgs.kdePackages.qtbase
-    pkgs.kdePackages.qtdeclarative
-    pkgs.kdePackages.qtmultimedia
-    pkgs.kdePackages.qtsvg
+    kdePackages.qtbase
+    kdePackages.qtdeclarative
+    kdePackages.qtmultimedia
+    kdePackages.qtsvg
   ];
 in
 rec {
-  sddmTheme = pkgs.stdenvNoCC.mkDerivation {
+  sddmTheme = stdenvNoCC.mkDerivation {
     pname = "qylock-sddm-themes";
     version = "f6561e2c";
     inherit src;
@@ -85,28 +97,22 @@ rec {
       ${backgroundVideoQml}
       QML
     '';
+    passthru = { inherit gstreamerPlugins; };
   };
 
-  lock = pkgs.stdenvNoCC.mkDerivation {
+  lock = stdenvNoCC.mkDerivation {
     pname = "qylock-lock";
     version = "f6561e2c";
     inherit src;
-    nativeBuildInputs = [ pkgs.makeWrapper ];
+    nativeBuildInputs = [ makeWrapper ];
     dontBuild = true;
     installPhase = ''
                   mkdir -p $out/share/qylock $out/bin
                   cp -r quickshell-lockscreen/. $out/share/qylock/
-                  cp -r themes $out/share/qylock/themes
-                  rm -f $out/share/qylock/themes/sword/bg.mp4
-                  ln -s ${swordVideo}/bg.mp4 $out/share/qylock/themes/sword/bg.mp4
-                  cp ${../assets/sddm/bg.jpg} $out/share/qylock/themes/sword/bg.jpg
-                  cat > $out/share/qylock/themes/sword/BackgroundVideo.qml <<'QML'
-      ${backgroundVideoQml}
-      QML
 
                   makeWrapper $out/share/qylock/lock.sh $out/bin/qylock-lock \
                     --set QS_THEME sword \
-                    --set QYLOCK_THEMES_ROOT $out/share/qylock/themes \
+                    --set QYLOCK_THEMES_ROOT ${sddmTheme}/share/sddm/themes \
                     --set XDG_SESSION_TYPE wayland \
                     --suffix QML2_IMPORT_PATH : ${qmlPath} \
                     --suffix QML_IMPORT_PATH : ${qmlPath} \
@@ -117,10 +123,10 @@ rec {
                     } \
                     --prefix PATH : ${
                       lib.makeBinPath [
-                        pkgs.quickshell
-                        pkgs.psmisc
-                        pkgs.systemd
-                        pkgs.coreutils
+                        quickshell
+                        psmisc
+                        systemd
+                        coreutils
                       ]
                     }
 

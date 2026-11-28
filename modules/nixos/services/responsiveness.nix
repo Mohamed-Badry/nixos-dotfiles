@@ -1,6 +1,12 @@
 { lib, pkgs, ... }:
 let
   mkRules = type: names: map (name: { inherit name type; }) names;
+  mkTruncatedRules =
+    name: attrs:
+    let
+      short = builtins.substring 0 15 name;
+    in
+    [ (attrs // { inherit name; }) ] ++ lib.optional (short != name) (attrs // { name = short; });
 in
 {
   # Replace passive systemd-oomd (defaulting to no monitored user cgroups and a
@@ -106,89 +112,64 @@ in
 
     # Supplement CachyOS rules with NixOS-wrapped desktop/shell binaries and
     # local build/toolchain processes that are absent upstream.
-    extraRules = [
-      {
-        name = ".noctalia-wrapped";
-        nice = -8;
-        ioclass = "best-effort";
-        oom_score_adj = -300;
-      }
-      {
-        name = ".noctalia-wrapp";
-        nice = -8;
-        ioclass = "best-effort";
-        oom_score_adj = -300;
-      }
-      {
-        name = ".xwayland-satellite";
-        type = "LowLatency_RT";
-        oom_score_adj = -400;
-      }
-      {
-        name = ".xwayland-satel";
-        type = "LowLatency_RT";
-        oom_score_adj = -400;
-      }
-      {
-        name = ".espanso-wrapped";
-        nice = -6;
-        ioclass = "best-effort";
-        oom_score_adj = -200;
-      }
-      {
-        name = ".espanso-wrappe";
-        nice = -6;
-        ioclass = "best-effort";
-        oom_score_adj = -200;
-      }
-      {
-        name = "niri-float-sticky";
-        nice = -5;
-        ioclass = "best-effort";
-      }
-      {
-        name = "niri-float-stic";
-        nice = -5;
-        ioclass = "best-effort";
-      }
-    ]
-    ++ mkRules "Doc-View" [
-      ".thunar-wrapped"
-      ".hx-wrapped"
-      "zellij"
-      ".zen-wrapped"
-    ]
-    ++ mkRules "Compiler" [
-      "cargo"
-      "rustc"
-      "rust-script"
-      "gcc"
-      "g++"
-      "cc1"
-      "cc1plus"
-      "clang"
-      "clang++"
-      "ld"
-      "ld.bfd"
-      "ld.gold"
-      "ld.lld"
-      "lld"
-      "mold"
-      "ar"
-      "make"
-      "ninja"
-      "cmake"
-      "ccache"
-      "sccache"
-      "uv"
-    ]
-    ++ mkRules "Heavy_CPU" [
-      "rust-analyzer"
-      "python3"
-      "python"
-      "buildah"
-      "conmon"
-    ];
+    extraRules =
+      lib.concatLists [
+        (mkTruncatedRules ".noctalia-wrapped" {
+          nice = -8;
+          ioclass = "best-effort";
+          oom_score_adj = -300;
+        })
+        (mkTruncatedRules ".xwayland-satellite" {
+          type = "LowLatency_RT";
+          oom_score_adj = -400;
+        })
+        (mkTruncatedRules ".espanso-wrapped" {
+          nice = -6;
+          ioclass = "best-effort";
+          oom_score_adj = -200;
+        })
+        (mkTruncatedRules "niri-float-sticky" {
+          nice = -5;
+          ioclass = "best-effort";
+        })
+      ]
+      ++ mkRules "Doc-View" [
+        ".thunar-wrapped"
+        ".hx-wrapped"
+        "zellij"
+        ".zen-wrapped"
+      ]
+      ++ mkRules "Compiler" [
+        "cargo"
+        "rustc"
+        "rust-script"
+        "gcc"
+        "g++"
+        "cc1"
+        "cc1plus"
+        "clang"
+        "clang++"
+        "ld"
+        "ld.bfd"
+        "ld.gold"
+        "ld.lld"
+        "lld"
+        "mold"
+        "ar"
+        "make"
+        "ninja"
+        "cmake"
+        "ccache"
+        "sccache"
+        "uv"
+      ]
+      ++ mkRules "Heavy_CPU" [
+        "rust-analyzer"
+        "python3"
+        "python"
+        "buildah"
+        "conmon"
+      ];
   };
 
   # Grant PipeWire/WirePlumber native realtime priority via PAM limits instead
