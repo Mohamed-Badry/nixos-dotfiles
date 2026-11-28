@@ -1,5 +1,4 @@
-{ username, ... }:
-{
+_: {
   imports = [
     ./hardware-configuration.nix
     ./storage.nix
@@ -9,8 +8,5 @@
     ./user.nix
   ];
 
-  my = {
-    hardware.intel.enable = true;
-    shell.startDir = "/media/${username}/productivity/Programming";
-  };
+  my.hardware.intel.enable = true;
 }

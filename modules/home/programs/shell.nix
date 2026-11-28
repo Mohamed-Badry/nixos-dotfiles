@@ -1,6 +1,5 @@
 {
   config,
-  osConfig,
   lib,
   ...
 }:
@@ -31,20 +30,6 @@
       };
       interactiveShellInit = ''
         set -gx LS_COLORS "$LS_COLORS:ow=01;34:tw=01;34:"
-
-        ${
-          if osConfig.my.shell.startDir != null then
-            ''
-              set start_dir "${osConfig.my.shell.startDir}"
-              if not test -d "$start_dir"
-                  set start_dir "$HOME"
-              end
-            ''
-          else
-            ''
-              set start_dir "$HOME"
-            ''
-        }
 
         set -gx BUN_INSTALL "$HOME/.bun"
         fish_add_path "$BUN_INSTALL/bin" "$HOME/.local/bin"
@@ -82,13 +67,6 @@
         end
       '';
       functions = {
-        cd = ''
-          if count $argv > /dev/null
-              builtin cd $argv
-          else
-              builtin cd $start_dir
-          end
-        '';
         detach = ''
           setsid -f $argv > /dev/null 2>&1
         '';

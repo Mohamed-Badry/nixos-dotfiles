@@ -7,12 +7,6 @@
       intel.enable = lib.mkEnableOption "Intel VA-API graphics drivers";
     };
 
-    shell.startDir = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
-      default = null;
-      description = "Optional default working directory for bare `cd` in Fish.";
-    };
-
     terminal = {
       command = lib.mkOption {
         type = lib.types.str;

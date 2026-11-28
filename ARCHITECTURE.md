@@ -33,7 +33,7 @@ Where things live in this repo, plus custom tweaks and non-default behaviors wor
 │   │   ├── theme/                       GTK (Rosé Pine), Qt (Kvantum), Bibata cursor
 │   │   └── xdg/                         desktop entries, default apps, user folders
 │   └── shared/
-│       └── options.nix                  shared host, hardware, terminal, and shell options
+│       └── options.nix                  shared host, hardware, and terminal options
 ├── packages/                            custom packages and scripts (pkgs.myPkgs)
 │   ├── default.nix                      collects everything in packages/
 │   ├── lib.nix                          raise-or-run focus & wrapper helpers
@@ -99,9 +99,9 @@ Where things live in this repo, plus custom tweaks and non-default behaviors wor
 
 ### Reusing on Another Machine
 
-Everything under `hosts/nixos/` (plus a few hardware/output names in `config/` and Niri) is tied to this laptop. Shared hardware quirks (`my.hardware.asus.enable`, `my.hardware.nvidia.enable`, `my.hardware.intel.enable`), `my.shell.startDir`, and `my.terminal` live in [modules/shared/options.nix](modules/shared/options.nix), so removing `hardware/asus.nix` or `hardware/nvidia.nix` automatically turns off the matching PipeWire, Podman, and Home Manager integrations without editing shared modules. See the [Fresh Install guide in README.md](README.md#fresh-install) for step-by-step instructions; in short, update or remove:
+Everything under `hosts/nixos/` (plus a few hardware/output names in `config/` and Niri) is tied to this laptop. Shared hardware quirks (`my.hardware.asus.enable`, `my.hardware.nvidia.enable`, `my.hardware.intel.enable`) and `my.terminal` live in [modules/shared/options.nix](modules/shared/options.nix), so removing `hardware/asus.nix` or `hardware/nvidia.nix` automatically turns off the matching PipeWire, Podman, and Home Manager integrations without editing shared modules. See the [Fresh Install guide in README.md](README.md#fresh-install) for step-by-step instructions; in short, update or remove:
 - `hosts/nixos/hardware-configuration.nix` - regenerate with `nixos-generate-config`
-- `hosts/nixos/storage.nix` & `hosts/nixos/default.nix` - disk UUIDs and Btrfs subvolumes (or remove from `hosts/nixos/default.nix`), plus `my.hardware.intel.enable` and `my.shell.startDir`
+- `hosts/nixos/storage.nix` & `hosts/nixos/default.nix` - disk UUIDs and Btrfs subvolumes (or remove from `hosts/nixos/default.nix`), plus `my.hardware.intel.enable`
 - `hosts/nixos/boot.nix` - `efiSysMountPoint` (`/boot/efi` vs `/boot`)
 - `hosts/nixos/hardware/nvidia.nix` - GPU PCI bus IDs (`lspci`, or remove from `hosts/nixos/default.nix`)
 - `hosts/nixos/hardware/asus.nix` - ASUS quirks (`mt7921e` blacklist, `asusd`, and `my.hardware.asus.enable`)
