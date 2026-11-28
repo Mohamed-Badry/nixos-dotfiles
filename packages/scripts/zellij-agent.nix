@@ -1,11 +1,19 @@
-{ pkgs }:
-pkgs.writeShellApplication {
+{
+  writeShellApplication,
+  coreutils,
+  direnv,
+  fish,
+  jq,
+  libnotify,
+}:
+writeShellApplication {
   name = "zellij-agent";
   runtimeInputs = [
-    pkgs.coreutils
-    pkgs.direnv
-    pkgs.jq
-    pkgs.libnotify
+    coreutils
+    direnv
+    fish
+    jq
+    libnotify
   ];
   text = ''
     set -euo pipefail

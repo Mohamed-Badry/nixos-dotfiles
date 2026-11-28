@@ -17,15 +17,15 @@
     pkgs.myPkgs.autostart-apps
     pkgs.myPkgs.focus-mail
     pkgs.myPkgs.focus-zen
+    pkgs.myPkgs.niri-maximize-or-unfloat
     pkgs.myPkgs.obs-toggle-record
     pkgs.myPkgs.raise-or-run
+    pkgs.myPkgs.screenshot-snip
     pkgs.myPkgs.smart-playerctl
     pkgs.myPkgs.toggle-scratchpad
 
     # asus controls
-    pkgs.myPkgs.asus-aura-mode
-    pkgs.myPkgs.asus-aura-sync
-    pkgs.myPkgs.asus-profile-switch
+    pkgs.myPkgs.asus-control
   ];
 
   home.activation.seedNiriNoctaliaKdl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

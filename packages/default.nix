@@ -38,9 +38,9 @@ in
   zellij-agent = callPackage ./scripts/zellij-agent.nix { };
   helix-wrapped = callPackage ./scripts/helix-wrapped.nix { };
   yt-dlp-wrapped = callPackage ./scripts/yt-dlp-wrapped.nix { };
-  asus-profile-switch = callPackage ./scripts/asus/profile-switch.nix { };
-  asus-aura-sync = callPackage ./scripts/asus/aura-sync.nix { };
-  asus-aura-mode = callPackage ./scripts/asus/aura-mode.nix { };
+  asus-control = callPackage ./scripts/asus { };
+  niri-maximize-or-unfloat = callPackage ./scripts/niri-maximize-or-unfloat.nix { };
+  screenshot-snip = callPackage ./scripts/screenshot-snip.nix { };
   zapfast = callPackage ./zapfast { inherit raise-or-run; };
   autostart-apps = callPackage ./scripts/autostart-apps.nix { };
   vesktop-wrapped = callPackage ./vesktop { inherit wrapRaiseOrRun; };

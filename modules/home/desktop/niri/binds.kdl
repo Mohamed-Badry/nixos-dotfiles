@@ -92,7 +92,7 @@ binds {
     Mod+Shift+R hotkey-overlay-title="Cycle Column Width Preset (Back)" { switch-preset-column-width-back; }
     Mod+Minus hotkey-overlay-title="Shrink Column Width" { set-column-width "-10%"; }
     Mod+Equal hotkey-overlay-title="Expand Column Width" { set-column-width "+10%"; }
-    Mod+F hotkey-overlay-title="Maximize Column / Unfloat" { spawn "sh" "-c" "if niri msg -j windows | jq -e '.[] | select(.is_focused) | .is_floating' >/dev/null; then niri msg action toggle-window-floating; fi; niri msg action maximize-column"; }
+    Mod+F hotkey-overlay-title="Maximize Column / Unfloat" { spawn "niri-maximize-or-unfloat"; }
     Mod+M hotkey-overlay-title="Maximize Window to Edges" { maximize-window-to-edges; }
     Mod+F11 hotkey-overlay-title="Toggle Fullscreen" { fullscreen-window; }
     Mod+Y hotkey-overlay-title="Toggle Floating Window" { toggle-window-floating; }
@@ -104,8 +104,8 @@ binds {
     // #"Screenshots & Recording"
     Print hotkey-overlay-title="Screenshot Full Screen" { screenshot; }
     Alt+Print hotkey-overlay-title="Screenshot Focused Window" { screenshot-window; }
-    Ctrl+Print hotkey-overlay-title="Copy Snipping Area to Clipboard" { spawn "sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"; }
-    Mod+Shift+Print hotkey-overlay-title="Snip & Annotate (Satty)" { spawn "sh" "-c" "dir=\"$HOME/Pictures/Screenshots/$(date +%Y-%m)\" && mkdir -p \"$dir\" && grim -g \"$(slurp)\" - | satty --filename - --fullscreen --output-filename \"$dir/satty-%Y%m%d-%H%M%S.png\""; }
+    Ctrl+Print hotkey-overlay-title="Copy Snipping Area to Clipboard" { spawn "screenshot-snip" "copy"; }
+    Mod+Shift+Print hotkey-overlay-title="Snip & Annotate (Satty)" { spawn "screenshot-snip" "annotate"; }
     Mod+Ctrl+Print hotkey-overlay-title="Toggle OBS Recording" { spawn "obs-toggle-record"; }
 
     // #"Media & Audio"

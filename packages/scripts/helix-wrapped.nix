@@ -1,13 +1,16 @@
 {
-  pkgs,
+  writeShellApplication,
   symlinkJoin,
+  coreutils,
+  direnv,
+  helix,
 }:
 let
-  hxRunner = pkgs.writeShellApplication {
+  hxRunner = writeShellApplication {
     name = "hx";
     runtimeInputs = [
-      pkgs.coreutils
-      pkgs.direnv
+      coreutils
+      direnv
     ];
     text = ''
       dir="$PWD"
@@ -22,13 +25,13 @@ let
             ;;
         esac
       done
-      exec direnv exec "$dir" ${pkgs.helix}/bin/hx "$@"
+      exec direnv exec "$dir" ${helix}/bin/hx "$@"
     '';
   };
 in
 symlinkJoin {
-  name = "helix-wrapped-${pkgs.helix.version}";
-  paths = [ pkgs.helix ];
+  name = "helix-wrapped-${helix.version}";
+  paths = [ helix ];
   postBuild = ''
     rm -f "$out/bin/hx"
     ln -s "${hxRunner}/bin/hx" "$out/bin/hx"

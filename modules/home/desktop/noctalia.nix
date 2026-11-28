@@ -14,7 +14,7 @@ let
       ]
       [
         config.home.homeDirectory
-        "${pkgs.myPkgs.asus-aura-sync}/bin/asus-aura-sync"
+        "${pkgs.myPkgs.asus-control}/bin/asus-aura-sync"
       ]
       (builtins.readFile ../../../config/noctalia/config.toml);
   noctaliaPkg =
