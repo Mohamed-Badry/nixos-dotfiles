@@ -1,4 +1,5 @@
 {
+  osConfig,
   pkgs,
   inputs,
   lib,
@@ -23,7 +24,8 @@
     pkgs.myPkgs.screenshot-snip
     pkgs.myPkgs.smart-playerctl
     pkgs.myPkgs.toggle-scratchpad
-
+  ]
+  ++ lib.optionals osConfig.my.hardware.asus.enable [
     # asus controls
     pkgs.myPkgs.asus-control
   ];

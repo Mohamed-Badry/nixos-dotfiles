@@ -89,7 +89,7 @@
           owner = "catppuccin";
           repo = "mailspring";
           rev = "5c4e860812950759ba1af1bf144871a0828a44cd";
-          sha256 = "1wh6msrpi97gxr3wf27sl9zbmj141z4p6avfcymw47mfd21630hn";
+          hash = "sha256-FoJhgmiuHsKrZ24rc8kPJMi6fqL6CMdH7u+keLOuBvI=";
         }
       }/src/Catppuccin-Mocha/* "$HOME/.config/Mailspring/packages/Catppuccin-Mocha/"
       chmod -R u+w "$HOME/.config/Mailspring/packages/Catppuccin-Mocha"

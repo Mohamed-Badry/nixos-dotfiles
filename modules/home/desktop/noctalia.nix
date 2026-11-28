@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   pkgs,
   lib,
   inputs,
@@ -14,7 +15,12 @@ let
       ]
       [
         config.home.homeDirectory
-        "${pkgs.myPkgs.asus-control}/bin/asus-aura-sync"
+        (
+          if osConfig.my.hardware.asus.enable then
+            "${pkgs.myPkgs.asus-control}/bin/asus-aura-sync"
+          else
+            "true"
+        )
       ]
       (builtins.readFile ../../../config/noctalia/config.toml);
   noctaliaPkg =

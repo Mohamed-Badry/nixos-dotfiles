@@ -1,5 +1,7 @@
 { config, ... }:
 {
+  my.hardware.nvidia.enable = true;
+
   services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.nvidia = {

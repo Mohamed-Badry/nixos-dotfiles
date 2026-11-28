@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   virtualisation.podman = {
     enable = true;
@@ -12,5 +12,5 @@
     podman-compose
   ];
 
-  hardware.nvidia-container-toolkit.enable = true;
+  hardware.nvidia-container-toolkit.enable = config.my.hardware.nvidia.enable;
 }

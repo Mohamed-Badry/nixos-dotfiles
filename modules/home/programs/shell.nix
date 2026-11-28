@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   lib,
   ...
 }:
@@ -31,10 +32,19 @@
       interactiveShellInit = ''
         set -gx LS_COLORS "$LS_COLORS:ow=01;34:tw=01;34:"
 
-        set start_dir "/media/${config.home.username}/productivity/Programming"
-        if not test -d "$start_dir"
-            set start_dir "$HOME"
-        end
+        ${
+          if osConfig.my.shell.startDir != null then
+            ''
+              set start_dir "${osConfig.my.shell.startDir}"
+              if not test -d "$start_dir"
+                  set start_dir "$HOME"
+              end
+            ''
+          else
+            ''
+              set start_dir "$HOME"
+            ''
+        }
 
         set -gx BUN_INSTALL "$HOME/.bun"
         fish_add_path "$BUN_INSTALL/bin" "$HOME/.local/bin"

@@ -1,15 +1,18 @@
 {
   config,
-  pkgs,
+  osConfig,
   ...
 }:
+let
+  inherit (osConfig.my) terminal;
+in
 {
   xdg = {
     desktopEntries = {
       helix = {
         name = "Helix";
         genericName = "Text Editor";
-        exec = "${pkgs.wezterm}/bin/wezterm start -- hx %F";
+        exec = "${terminal.package}/bin/${terminal.command} start -- hx %F";
         terminal = false;
         categories = [
           "Utility"

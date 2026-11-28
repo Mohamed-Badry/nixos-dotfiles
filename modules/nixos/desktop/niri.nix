@@ -1,15 +1,20 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
-    extraPackages = with pkgs; [
-      intel-media-driver
-      intel-vaapi-driver
+    extraPackages = lib.optionals config.my.hardware.intel.enable [
+      pkgs.intel-media-driver
+      pkgs.intel-vaapi-driver
     ];
-    extraPackages32 = with pkgs.pkgsi686Linux; [
-      intel-media-driver
-      intel-vaapi-driver
+    extraPackages32 = lib.optionals config.my.hardware.intel.enable [
+      pkgs.pkgsi686Linux.intel-media-driver
+      pkgs.pkgsi686Linux.intel-vaapi-driver
     ];
   };
 

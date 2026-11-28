@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   # Realtek ALC256 (ASUS FX506HC, model=dell-headset-multi) exposes Headphone Jack
   # with real plug detection and Headset Mic Phantom Jack permanently on.
@@ -25,7 +30,8 @@ let
       '';
 in
 {
-  systemd.user.services.wireplumber.environment.ACP_PATHS_DIR = "${acpPaths}";
+  systemd.user.services.wireplumber.environment.ACP_PATHS_DIR =
+    lib.mkIf config.my.hardware.asus.enable "${acpPaths}";
 
   services.pipewire = {
     enable = true;

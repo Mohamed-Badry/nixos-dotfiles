@@ -1,4 +1,6 @@
 _: {
+  my.hardware.asus.enable = true;
+
   services.asusd = {
     enable = true;
   };

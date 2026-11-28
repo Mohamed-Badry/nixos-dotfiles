@@ -1,5 +1,11 @@
-{ pkgs, lib, ... }:
+{
+  osConfig,
+  pkgs,
+  lib,
+  ...
+}:
 let
+  inherit (osConfig.my) terminal;
   pasteImage = pkgs.writeShellScript "thunar-paste-image" ''
     export PATH="${
       lib.makeBinPath [
@@ -229,12 +235,12 @@ in
       <?xml version="1.0" encoding="UTF-8"?>
       <actions>
         <action>
-          <icon>org.wezfurlong.wezterm</icon>
+          <icon>${terminal.icon}</icon>
           <name>Open Terminal Here</name>
           <submenu></submenu>
           <unique-id>terminal-open-here</unique-id>
-          <command>sh -c 'if [ -d "$1" ]; then wezterm start --cwd "$1"; else wezterm start --cwd "$(dirname "$1")"; fi' _ %f</command>
-          <description>Open WezTerm in current folder</description>
+          <command>sh -c 'if [ -d "$1" ]; then ${terminal.command} start --cwd "$1"; else ${terminal.command} start --cwd "$(dirname "$1")"; fi' _ %f</command>
+          <description>Open default terminal in current folder</description>
           <range></range>
           <patterns>*</patterns>
           <startup-notify/>
@@ -265,22 +271,22 @@ in
     '';
     "xfce4/helpers.rc".text = ''
       [Default]
-      TerminalEmulator=wezterm.desktop
+      TerminalEmulator=${terminal.command}.desktop
     '';
   };
 
   xdg.dataFile = {
-    "xfce4/helpers/wezterm.desktop".text = ''
+    "xfce4/helpers/${terminal.command}.desktop".text = ''
       [Desktop Entry]
       Version=1.0
-      Icon=org.wezfurlong.wezterm
+      Icon=${terminal.icon}
       Type=X-XFCE-Helper
-      Name=WezTerm
+      Name=${terminal.command}
       StartupNotify=true
-      X-XFCE-Binaries=wezterm;
+      X-XFCE-Binaries=${terminal.command};
       X-XFCE-Category=TerminalEmulator
-      X-XFCE-Commands=wezterm
-      X-XFCE-CommandsWithParameter=wezterm start --cwd %s
+      X-XFCE-Commands=${terminal.command}
+      X-XFCE-CommandsWithParameter=${terminal.command} start --cwd %s
     '';
   };
 }

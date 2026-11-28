@@ -1,8 +1,12 @@
 {
   config,
+  osConfig,
   pkgs,
   ...
 }:
+let
+  inherit (osConfig.my) terminal;
+in
 {
   programs = {
     helix = {
@@ -15,7 +19,7 @@
 
   home = {
     sessionVariables = {
-      TERMINAL = "wezterm";
+      TERMINAL = terminal.command;
     };
 
     packages = [
@@ -27,7 +31,7 @@
     terminal-exec = {
       enable = true;
       settings = {
-        default = [ "org.wezfurlong.wezterm.desktop" ];
+        default = [ terminal.desktopId ];
       };
     };
 
@@ -44,11 +48,11 @@
       "zellij/plugins/zjstatus.wasm".source = pkgs.zellijPlugins.zjstatus;
       "zellij/plugins/zellij-autolock.wasm".source = pkgs.fetchurl {
         url = "https://github.com/fresh2dev/zellij-autolock/releases/download/0.3.0/zellij-autolock.wasm";
-        sha256 = "00mbb5ipr2szsknwf2ygf4cs4vg8k0d9s9qb93dfz0arg0dhfzi1";
+        hash = "sha256-IX4HG3hZge/aSAsnnRqY6G2iGXHPC8ft1F+LfGNZqwI=";
       };
       "zellij/plugins/zellij-attention.wasm".source = pkgs.fetchurl {
         url = "https://github.com/KiryuuLight/zellij-attention/releases/download/v0.3.1/zellij-attention.wasm";
-        sha256 = "0bvjzmh66qbd7ali40awpddr16k9xzrn4cvkxi418wqsnrx362a2";
+        hash = "sha256-QgkzerYacxRI7HMzYvPvaZqQW7tcARKpOm1hY2D9ci8=";
       };
     };
   };
