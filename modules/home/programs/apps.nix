@@ -38,7 +38,6 @@
       pkgs.rustfmt
       pkgs.clippy
       pkgs.rust-script
-      pkgs.uv
       (pkgs.python3.withPackages (ps: [ ps.mutagen ]))
       pkgs.just
       pkgs.taplo
@@ -106,6 +105,7 @@
     };
 
     obs-studio.enable = true;
+    uv.enable = true;
 
     vscode = {
       enable = true;

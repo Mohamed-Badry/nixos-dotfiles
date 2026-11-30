@@ -30,7 +30,7 @@ Where things live in this repo, plus custom tweaks and non-default behaviors wor
 │   │   ├── desktop/                     Niri config/keybinds, Noctalia config
 │   │   ├── programs/                    shell, terminal, apps, media, Thunar, Git & Jujutsu
 │   │   ├── services/                    MPD, Espanso link
-│   │   ├── theme/                       GTK (Rosé Pine), Qt (Kvantum), Bibata cursor
+│   │   ├── theme/                       GTK (adw-gtk3-dark + Noctalia), Qt (Kvantum), Bibata cursor
 │   │   └── xdg/                         desktop entries, default apps, user folders
 │   └── shared/
 │       └── options.nix                  shared host, hardware, and terminal options
@@ -92,7 +92,7 @@ Where things live in this repo, plus custom tweaks and non-default behaviors wor
 - **MPD & urgent script alerts**: [mpd.nix](modules/home/services/mpd.nix) uses a socket at `~/.config/mpd/socket` instead of a TCP port. Scripts like `smart-playerctl` and the ASUS hotkeys send critical notifications so they still pop up in Do Not Disturb mode.
 
 #### Flake & Paths
-- **Caches & local builds**: Flake inputs follow `nixos-26.05` except `noctalia` and `llm-agents` (kept separate so unpatched inputs hit their binary caches). Patched `noctalia` builds locally, along with small helpers like `perfmode` and `niri-float-sticky`. `@wheel` is in `trusted-users`, so `just build` uses Cachix after you switch once.
+- **Caches & local builds**: Flake inputs follow `nixos-26.11` except `noctalia` and `llm-agents` (kept separate so unpatched inputs hit their binary caches). Patched `noctalia` builds locally, along with small helpers like `perfmode` and `niri-float-sticky`. `@wheel` is in `trusted-users`, so `just build` uses Cachix after you switch once.
 - **Comma (`,`) & global compilers**: `, <cmd>` works out of the box via `nix-index-database` ([base/packages.nix](modules/nixos/base/packages.nix)), and `gcc`/`rustc`/`cargo`/`uv`/`typst` are installed globally in [apps.nix](modules/home/programs/apps.nix) alongside `templates/`.
 - **Repo must live at `~/dotfiles`**: Several configs are linked straight to `~/dotfiles` so you can edit them without rebuilding. Moving the repo breaks those links until updated.
 - **State versions**: `system.stateVersion` and `home.stateVersion` stay pinned at `"26.05"`. Don't bump them on updates.

@@ -8,6 +8,7 @@
       enableZshIntegration = false;
     };
     fish.enable = true;
+    compsize.enable = true;
   };
 
   environment.systemPackages = [

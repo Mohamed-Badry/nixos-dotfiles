@@ -34,30 +34,6 @@
         set -gx BUN_INSTALL "$HOME/.bun"
         fish_add_path "$BUN_INSTALL/bin" "$HOME/.local/bin"
 
-        # The "Fish Way" to run eza after ANY directory change (cd, z, popd, multicd, up)
-        function on_pwd_change --on-variable PWD
-            if status is-interactive
-                eza --icons=always
-            end
-        end
-
-        # Multicd abbreviation (e.g. typing '...' expands to 'cd ../..')
-        function multicd
-            echo cd (string repeat -n (math (string length -- $argv[1]) - 1) ../)
-        end
-        abbr --add dotdot --regex '^\.\.+$' --function multicd
-
-        # Alt+S to toggle sudo
-        function __fish_toggle_sudo
-            set -l cmd (commandline)
-            if string match -q "sudo *" $cmd
-                commandline (string replace -r "^sudo " "" $cmd)
-            else
-                commandline "sudo $cmd"
-            end
-        end
-        bind \es __fish_toggle_sudo
-
         # Disable the default Fish greeting
         set -g fish_greeting ""
 
@@ -66,7 +42,35 @@
             source "$HOME/.config/fzf/themes/noctalia.fish"
         end
       '';
+      shellAbbrs = {
+        dotdot = {
+          regex = "^\\.\\.+$";
+          function = "multicd";
+        };
+      };
+      binds = {
+        "\\es".command = "__fish_toggle_sudo";
+      };
       functions = {
+        on_pwd_change = {
+          onVariable = "PWD";
+          body = ''
+            if status is-interactive
+                eza --icons=always
+            end
+          '';
+        };
+        multicd = ''
+          echo cd (string repeat -n (math (string length -- $argv[1]) - 1) ../)
+        '';
+        __fish_toggle_sudo = ''
+          set -l cmd (commandline)
+          if string match -q "sudo *" $cmd
+              commandline (string replace -r "^sudo " "" $cmd)
+          else
+              commandline "sudo $cmd"
+          end
+        '';
         detach = ''
           setsid -f $argv > /dev/null 2>&1
         '';
