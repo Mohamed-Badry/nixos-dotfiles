@@ -31,8 +31,8 @@ wrapRaiseOrRun {
 
     config_tmp=$(mktemp "$CONFIG_DIR/settings.json.XXXXXX")
     css_tmp=$(mktemp "$CONFIG_DIR/quickCss.css.XXXXXX")
-    css_clean=$(mktemp "$CONFIG_DIR/quickCss.clean.XXXXXX")
-    trap 'rm -f "$config_tmp" "$css_tmp" "$css_clean"' EXIT
+    css_clean=""
+    trap 'rm -f "$config_tmp" "$css_tmp" ''${css_clean:+"$css_clean"}' EXIT
 
     jq \
       --argjson start "$START_MS" \
@@ -60,6 +60,7 @@ wrapRaiseOrRun {
         !skip { print }
       ' "$QUICK_CSS" > "$css_tmp"
       # Collapse trailing blank lines left behind when stripping an older block.
+      css_clean=$(mktemp "$CONFIG_DIR/quickCss.clean.XXXXXX")
       awk '{ lines[NR] = $0 } /[^[:space:]]/ { last = NR } END { for (i = 1; i <= last; i++) print lines[i] }' \
         "$css_tmp" > "$css_clean"
       mv -f "$css_clean" "$css_tmp"

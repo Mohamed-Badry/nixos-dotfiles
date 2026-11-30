@@ -117,10 +117,7 @@
       historyFileSize = 10000;
     };
 
-    bat = {
-      enable = true;
-      config.theme = "ansi";
-    };
+    bat.enable = true;
     eza = {
       enable = true;
       git = true;
