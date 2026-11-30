@@ -70,7 +70,7 @@ The easiest way to install this setup on a new machine is from an existing basic
 
 1. **Clone to `~/dotfiles`** (required because several app configs link directly to `~/dotfiles/config/...`):
    ```bash
-   git clone <repo-url> ~/dotfiles
+   git clone https://github.com/Mohamed-Badry/nixos-dotfiles.git ~/dotfiles
    cd ~/dotfiles
    ```
 2. **Copy your generated hardware config:**
