@@ -24,7 +24,6 @@ in
       lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gstreamerPlugins
     }";
     extraPackages = [
-      pkgs.myPkgs.qylock-sddm-theme
       pkgs.kdePackages.qt5compat
       pkgs.kdePackages.qtmultimedia
       pkgs.kdePackages.qtsvg
@@ -34,5 +33,6 @@ in
 
   environment.systemPackages = [
     pkgs.myPkgs.qylock-lock
+    pkgs.myPkgs.qylock-sddm-theme
   ];
 }
