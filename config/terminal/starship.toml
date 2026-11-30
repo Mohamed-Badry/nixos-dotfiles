@@ -1,27 +1,65 @@
 # Noctalia Dynamic Starship Theme
-# Dynamically adapts to your wallpaper and Noctalia palette
+# Modern rounded two-line prompt that adapts dynamically to your Noctalia palette
 
 palette = "noctalia"
 
-format = "[](mauve)$os$username[](bg:surface1 fg:mauve)$directory[](fg:surface1 bg:surface0)${custom.jj}[](fg:surface0 bg:base)$c$elixir$elm$golang$gradle$haskell$java$julia$nodejs$nim$rust$scala$docker_context$python$nix_shell[](fg:base bg:rosewater)$time[ ](fg:rosewater)"
-
-# Disable the blank line at the start of the prompt
 add_newline = true
+
+format = """
+[╭─](overlay0)\
+$username\
+$nix_shell\
+$directory\
+([ ](surface0)$vcs[](surface0))\
+$fill\
+$c\
+$cpp\
+$elixir\
+$elm\
+$golang\
+$gradle\
+$haskell\
+$java\
+$julia\
+$nodejs\
+$nim\
+$rust\
+$scala\
+$docker_context\
+$python\
+$time\
+$line_break\
+[╰─](overlay0)$character"""
+
+right_format = """$status$jobs$memory_usage$cmd_duration"""
+
+[fill]
+symbol = " "
+
+[character]
+success_symbol = "[❯](bold mauve)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold sky)"
+vimcmd_replace_one_symbol = "[❮](bold peach)"
+vimcmd_replace_symbol = "[❮](bold peach)"
+vimcmd_visual_symbol = "[❮](bold lavender)"
 
 [username]
 show_always = true
 style_user = "bg:mauve fg:base bold"
-style_root = "bg:mauve fg:base bold"
-format = '[$user ]($style)'
+style_root = "bg:mauve fg:base bold underline"
+format = '[](mauve)[$user]($style)[](mauve)'
 disabled = false
 
 [os]
 style = "bg:mauve fg:base"
-disabled = true 
+disabled = true
 
 [directory]
 style = "bg:surface1 fg:text"
-format = "[ $path ]($style)"
+read_only = " 󰌾"
+read_only_style = "bg:surface1 fg:peach"
+format = '[ ](surface1)[$path]($style)[$read_only]($read_only_style)[](surface1)'
 truncation_length = 3
 truncation_symbol = "…/"
 
@@ -31,109 +69,153 @@ truncation_symbol = "…/"
 "Music" = " "
 "Pictures" = " "
 
+[vcs]
+order = ["jj", "git", "hg", "pijul", "fossil"]
+jj_modules = "$jj_bookmark$jj_change$jj_status"
+git_modules = "$git_branch$git_status"
+
 [git_branch]
-disabled = true
 symbol = ""
 style = "bg:surface0 fg:text"
-format = '[ $symbol $branch ]($style)'
+format = '[$symbol $branch]($style)'
 ignore_branches = ["HEAD"]
 
 [git_status]
-disabled = true
-style = "bg:surface0 fg:text"
-format = '[$all_status$ahead_behind ]($style)'
+style = "bg:surface0 fg:peach bold"
+format = '([ $all_status$ahead_behind]($style))'
 
-[custom.jj]
-command = "jj --no-pager log -r @ --no-graph -T 'coalesce(bookmarks, change_id.shortest(8)) ++ if(empty, \"\", \"*\") ++ if(conflict, \"!\")'"
-when = "jj root"
+[jj_bookmark]
+symbol = " "
 style = "bg:surface0 fg:text"
-format = '[  $output ]($style)'
+format = '[$symbol$bookmark(@$remote)$diverged( \(+$overflow_count\)) ]($style)'
 
-# Language Modules - Floating on the dark background
+[jj_change]
+format = '$change'
+prefix_style = "bg:surface0 fg:mauve bold"
+suffix_style = "bg:surface0 fg:subtext0"
+change_offset_style = "bg:surface0 fg:peach bold"
+change_hash_length = 8
+
+[jj_status]
+style = "bg:surface0 fg:peach bold"
+format = '([ $all]($style))'
+description_empty = ""
+conflicted = "!"
+modified = "~"
+added = "+"
+deleted = "✘"
+renamed = "»"
+copied = "="
+
+# Language & Environment Modules (compact rounded pills aligned right on line 1 via $fill)
 [c]
 symbol = " "
-style = "bg:base fg:teal"
-format = '[ $symbol ($version) ]($style)'
+style = "bg:surface0 fg:teal"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [cpp]
 symbol = " "
-style = "bg:base fg:teal"
-format = '[ $symbol ($version) ]($style)'
+style = "bg:surface0 fg:teal"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [docker_context]
 symbol = " "
-style = "bg:base fg:rosewater"
-format = '[ $symbol $context ]($style)'
+style = "bg:surface0 fg:rosewater"
+format = '[ ](surface0)[$symbol$context]($style)[](surface0)'
 
 [elixir]
 symbol = " "
-style = "bg:base fg:mauve"
-format = '[ $symbol ($version) ]($style)'
+style = "bg:surface0 fg:mauve"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [elm]
 symbol = " "
-style = "bg:base fg:sky"
-format = '[ $symbol ($version) ]($style)'
+style = "bg:surface0 fg:sky"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [golang]
 symbol = " "
-style = "bg:base fg:sky"
-format = '[ $symbol ($version) ]($style)'
+style = "bg:surface0 fg:sky"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [gradle]
-style = "bg:base fg:peach"
-format = '[ $symbol ($version) ]($style)'
+style = "bg:surface0 fg:peach"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [haskell]
 symbol = " "
-style = "bg:base fg:mauve"
-format = '[ $symbol ($version) ]($style)'
+style = "bg:surface0 fg:mauve"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [java]
 symbol = " "
-style = "bg:base fg:peach"
-format = '[ $symbol ($version) ]($style)'
+style = "bg:surface0 fg:peach"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [julia]
 symbol = " "
-style = "bg:base fg:mauve"
-format = '[ $symbol ($version) ]($style)'
+style = "bg:surface0 fg:mauve"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [nodejs]
-symbol = ""
-style = "bg:base fg:teal"
-format = '[ $symbol ($version) ]($style)'
+symbol = " "
+style = "bg:surface0 fg:teal"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [nim]
 symbol = "󰆥 "
-style = "bg:base fg:peach"
-format = '[ $symbol ($version) ]($style)'
+style = "bg:surface0 fg:peach"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [rust]
-symbol = ""
-style = "bg:base fg:peach"
-format = '[ $symbol ($version) ]($style)'
+symbol = " "
+style = "bg:surface0 fg:peach"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [scala]
 symbol = " "
-style = "bg:base fg:peach"
-format = '[ $symbol ($version) ]($style)'
+style = "bg:surface0 fg:peach"
+format = '[ ](surface0)[$symbol($version)]($style)[](surface0)'
 
 [python]
-format = '[ ${symbol}${virtualenv} ]($style)'
 symbol = "󰌠 "
-style = "bg:base fg:peach"
+style = "bg:surface0 fg:peach"
+format = '[ ](surface0)[${symbol}(${version})( $virtualenv)]($style)[](surface0)'
 
 [nix_shell]
 symbol = " "
-style = "bg:base fg:sky"
-format = '[ $symbol]($style)'
+style = "bg:sky fg:base"
+format = '[ ](sky)[$symbol]($style)[](sky)'
+
+[status]
+disabled = false
+symbol = "✘ "
+style = "bg:surface0 fg:red bold"
+format = '[ ](surface0)[$symbol$status]($style)[](surface0)'
+
+[jobs]
+symbol = "✦ "
+number_threshold = 1
+style = "bg:surface0 fg:sky"
+format = '[ ](surface0)[$symbol$number]($style)[](surface0)'
+
+[memory_usage]
+disabled = false
+threshold = 80
+symbol = " "
+style = "bg:surface0 fg:peach"
+format = '[ ](surface0)[$symbol$ram_pct]($style)[](surface0)'
+
+[cmd_duration]
+min_time = 2_000
+style = "bg:surface0 fg:peach"
+format = '[ ](surface0)[󱦟 $duration]($style)[](surface0)'
 
 [time]
 disabled = false
 time_format = "%I:%M %p" # 12-hour AM/PM Format
-style = "bg:rosewater fg:base"
-format = '[ ♥ $time ]($style)'
+style = "bg:surface0 fg:rosewater"
+format = '[ ](surface0)[♥ $time]($style)[](surface0)'
 
 # >>> NOCTALIA STARSHIP PALETTE >>>
 [palettes.noctalia]
