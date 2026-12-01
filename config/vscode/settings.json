@@ -58,7 +58,12 @@
   "workbench.settings.editor": "json",
 
   // Terminal
-  "terminal.integrated.defaultProfile.linux": "fish",
+  "terminal.integrated.defaultProfile.linux": "brush",
+  "terminal.integrated.profiles.linux": {
+    "brush": {
+      "path": "brush",
+    },
+  },
   "terminal.integrated.cwd": "${workspaceFolder}",
   "terminal.integrated.fontLigatures.enabled": true,
 

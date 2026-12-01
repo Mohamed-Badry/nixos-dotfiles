@@ -1,17 +1,17 @@
 {
   writeShellApplication,
+  brush,
   coreutils,
   direnv,
-  fish,
   jq,
   libnotify,
 }:
 writeShellApplication {
   name = "zellij-agent";
   runtimeInputs = [
+    brush
     coreutils
     direnv
-    fish
     jq
     libnotify
   ];
@@ -57,7 +57,7 @@ writeShellApplication {
             printf '%s\n' "zellij-agent resume agy" ;;
           opencode|opencode2|.opencode-wrapped|.opencode2-wrapped)
             printf '%s\n' "zellij-agent resume opencode" ;;
-          fish)
+          brush|fish)
             case "$cmd" in
               *"-- agy"*|*"\"--\" \"agy\""*) printf '%s\n' "zellij-agent resume agy" ;;
               *"-- opencode"*|*"\"--\" \"opencode"*) printf '%s\n' "zellij-agent resume opencode" ;;
@@ -79,7 +79,7 @@ writeShellApplication {
         export BUN_INSTALL="$HOME/.bun"
         export PATH="$BUN_INSTALL/bin:$HOME/.local/bin:$PATH"
         direnv exec . "''${cmd[@]}" || true
-        exec fish
+        exec brush
         ;;
       notify)
         send_alert "''${2:-completed}" "''${3:-agent}" "''${4:-Agent update}" "''${5:-$PWD}"

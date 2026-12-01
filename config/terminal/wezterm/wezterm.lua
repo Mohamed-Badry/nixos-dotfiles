@@ -16,5 +16,5 @@ config.initial_cols = 120
 config.initial_rows = 35
 config.window_close_confirmation = 'NeverPrompt'
 config.color_scheme = 'Noctalia'
-config.default_prog = { 'fish' }
+config.default_prog = { 'brush' }
 return config

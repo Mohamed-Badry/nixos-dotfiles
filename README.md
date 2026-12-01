@@ -12,7 +12,7 @@
 - [Niri](https://github.com/YaLTeR/niri)
 - [Noctalia](https://github.com/noctalia-dev/noctalia)
 - [WezTerm](https://wezfurlong.org/wezterm/)
-- [Fish](https://fishshell.com/)
+- [Brush](https://github.com/reubeno/brush)
 - [Zellij](https://zellij.dev/)
 - [Helix](https://helix-editor.com/)
 - [MPD](https://www.musicpd.org/) + [RMPC](https://github.com/mierak/rmpc) + [Cava](https://github.com/karlstav/cava)

@@ -52,15 +52,15 @@ layout {
     tab name="Editor" {
         pane split_direction="vertical" {
             // Left: Helix
-            pane command="fish" name="Helix" size="70%" {
-                args "-c" "hx .; exec fish"
+            pane command="brush" name="Helix" size="70%" {
+                args "-c" "hx .; exec brush"
             }
 
             // Right: The Bun Stack
             pane split_direction="horizontal" {
                 // Top Right: The Dev Server
-                pane command="fish" name="Server" {
-                    args "-c" "bun run dev -- --open; exec fish"
+                pane command="brush" name="Server" {
+                    args "-c" "bun run dev -- --open; exec brush"
                 }
                 
                 // Bottom Right: Quick Terminal

@@ -4,11 +4,38 @@
   ...
 }:
 {
-  home.file.".inputrc".source = ../../../config/shell/inputrc;
+  home.file = {
+    ".inputrc".source = ../../../config/shell/inputrc;
+
+    # Brush-specific interactive settings (sourced automatically after ~/.bashrc).
+    # Reedline already accepts full history hints at EOL on Right / Ctrl+F and
+    # word-by-word on Alt+F / Alt+Right / Ctrl+Right without overriding mid-line
+    # movement. Keep Brush-only overrides here so standard Bash stays clean.
+    ".brushrc".text = ''
+      # Brush-only interactive overrides go here (sourced after ~/.bashrc).
+    '';
+  };
 
   programs = {
-    fish = {
+    bash = {
       enable = true;
+      enableCompletion = true;
+      historyControl = [
+        "erasedups"
+        "ignoredups"
+        "ignorespace"
+      ];
+      historySize = 10000;
+      historyFileSize = 50000;
+      shellOptions = [
+        "autocd"
+        "cdspell"
+        "dirspell"
+        "globstar"
+        "histappend"
+        "checkwinsize"
+        "extglob"
+      ];
       shellAliases = {
         edit = "hx";
         shx = "sudo hx";
@@ -23,102 +50,110 @@
         mv = "mv -i";
         open = "xdg-open";
         dopen = "detach xdg-open";
+        ".." = "cd ..";
+        "..." = "cd ../..";
+        "...." = "cd ../../..";
+        "....." = "cd ../../../..";
         "cd.." = "cd ..";
         bd = "cd \"$OLDPWD\"";
         p = "ps aux | rg";
         opencode = "opencode2";
       };
-      interactiveShellInit = ''
-        set -gx LS_COLORS "$LS_COLORS:ow=01;34:tw=01;34:"
+      initExtra = ''
+        export LS_COLORS="''${LS_COLORS:+$LS_COLORS:}ow=01;34:tw=01;34:"
 
-        set -gx BUN_INSTALL "$HOME/.bun"
-        fish_add_path "$BUN_INSTALL/bin" "$HOME/.local/bin"
-
-        # Disable the default Fish greeting
-        set -g fish_greeting ""
+        export BUN_INSTALL="$HOME/.bun"
+        for _dir in "$HOME/.local/bin" "$BUN_INSTALL/bin"; do
+          case ":$PATH:" in
+            *":$_dir:"*) ;;
+            *) export PATH="$_dir:$PATH" ;;
+          esac
+        done
+        unset _dir
 
         # Load Noctalia dynamic fzf theme if present
-        if test -f "$HOME/.config/fzf/themes/noctalia.fish"
-            source "$HOME/.config/fzf/themes/noctalia.fish"
-        end
-      '';
-      shellAbbrs = {
-        dotdot = {
-          regex = "^\\.\\.+$";
-          function = "multicd";
-        };
-      };
-      binds = {
-        "\\es".command = "__fish_toggle_sudo";
-      };
-      functions = {
-        on_pwd_change = {
-          onVariable = "PWD";
-          body = ''
-            if status is-interactive
-                eza --icons=always
-            end
-          '';
-        };
-        multicd = ''
-          echo cd (string repeat -n (math (string length -- $argv[1]) - 1) ../)
-        '';
-        __fish_toggle_sudo = ''
-          set -l cmd (commandline)
-          if string match -q "sudo *" $cmd
-              commandline (string replace -r "^sudo " "" $cmd)
-          else
-              commandline "sudo $cmd"
-          end
-        '';
-        detach = ''
-          setsid -f $argv > /dev/null 2>&1
-        '';
-        cpg = ''
-          if test -d "$argv[2]"
-              cp $argv[1] $argv[2]; and builtin cd $argv[2]
-          else
-              cp $argv[1] $argv[2]
-          end
-        '';
-        mvg = ''
-          if test -d "$argv[2]"
-              mv $argv[1] $argv[2]; and builtin cd $argv[2]
-          else
-              mv $argv[1] $argv[2]
-          end
-        '';
-        mkdirg = ''
-          mkdir -p $argv[1]; and builtin cd $argv[1]
-        '';
-        up = ''
-          set -l d ""
-          set -l limit $argv[1]
-          if test -z "$limit"
-              set limit 1
-          end
-          for i in (seq 1 $limit)
-              set d $d/..
-          end
-          set d (string replace -r '^/' ''' $d)
-          if test -z "$d"
-              set d ..
-          end
-          builtin cd $d
-        '';
-      };
-    };
+        if [[ -f "$HOME/.config/fzf/themes/noctalia.sh" ]]; then
+          source "$HOME/.config/fzf/themes/noctalia.sh"
+        fi
 
-    bash = {
-      enable = true;
-      enableCompletion = true;
-      historyControl = [
-        "erasedups"
-        "ignoredups"
-        "ignorespace"
-      ];
-      historySize = 500;
-      historyFileSize = 10000;
+        # Launch a command detached from the terminal
+        detach() {
+          setsid -f "$@" >/dev/null 2>&1
+        }
+
+        # Copy/move/mkdir and jump into destination directory
+        cpg() {
+          if [[ -d "$2" ]]; then
+            cp -- "$1" "$2" && builtin cd -- "$2"
+          else
+            cp -- "$1" "$2"
+          fi
+        }
+
+        mvg() {
+          if [[ -d "$2" ]]; then
+            mv -- "$1" "$2" && builtin cd -- "$2"
+          else
+            mv -- "$1" "$2"
+          fi
+        }
+
+        mkdirg() {
+          mkdir -p -- "$1" && builtin cd -- "$1"
+        }
+
+        # Ascend N parent directories (default 1)
+        up() {
+          local n="''${1:-1}"
+          local d=""
+          local i
+          for ((i = 0; i < n; i++)); do
+            d+="../"
+          done
+          builtin cd -- "''${d:-..}"
+        }
+
+        # Let Brush's native terminal-shell-integration handle OSC 133 semantic zones
+        # without duplicating them in WezTerm's shell integration script.
+        if [[ -n "''${BRUSH_VERSION:-}" ]]; then
+          export WEZTERM_SHELL_SKIP_SEMANTIC_ZONES=1
+        fi
+
+        # Alt+S to toggle leading sudo while preserving cursor position
+        # (pulls the previous command from history when pressed on an empty line)
+        __toggle_sudo() {
+          if [[ -z "$READLINE_LINE" ]]; then
+            local last
+            last="$(history 1)"
+            last="''${last#"''${last%%[![:space:]]*}"}"
+            last="''${last#*[[:space:]]}"
+            last="''${last#"''${last%%[![:space:]]*}"}"
+            [[ -n "$last" ]] || return
+            READLINE_LINE="$last"
+            READLINE_POINT=''${#READLINE_LINE}
+          fi
+          if [[ "$READLINE_LINE" == "sudo "* ]]; then
+            READLINE_LINE="''${READLINE_LINE#sudo }"
+            READLINE_POINT=$(( READLINE_POINT > 5 ? READLINE_POINT - 5 : 0 ))
+          else
+            READLINE_LINE="sudo $READLINE_LINE"
+            READLINE_POINT=$(( READLINE_POINT + 5 ))
+          fi
+        }
+        bind -x '"\es": __toggle_sudo'
+
+        # Auto-list directory contents after any directory change (cd, z, y, up, autocd, ..)
+        __last_pwd="$PWD"
+        __on_pwd_change() {
+          if [[ "$PWD" != "$__last_pwd" ]]; then
+            __last_pwd="$PWD"
+            eza --icons=always
+          fi
+        }
+        if [[ "''${PROMPT_COMMAND:-}" != *"__on_pwd_change"* ]]; then
+          PROMPT_COMMAND="''${PROMPT_COMMAND:+$PROMPT_COMMAND; }__on_pwd_change"
+        fi
+      '';
     };
 
     bat.enable = true;
@@ -130,21 +165,19 @@
     zoxide = {
       enable = true;
       enableBashIntegration = true;
-      enableFishIntegration = true;
     };
     yazi = {
       enable = true;
       enableBashIntegration = true;
-      enableFishIntegration = true;
     };
     starship = {
       enable = true;
       enableBashIntegration = true;
-      enableFishIntegration = true;
     };
     fastfetch.enable = true;
     direnv = {
       enable = true;
+      enableBashIntegration = true;
       silent = true;
       nix-direnv.enable = true;
       config = {
@@ -164,11 +197,16 @@
 
   xdg.configFile = {
     "fastfetch/config.jsonc".source = config.lib.my.dotfile "fastfetch/config.jsonc";
-    "fish/completions/cargo.fish".text = ''
-      # Nixpkgs generates an experimental dynamic CARGO_COMPLETE hook in vendor_completions.d
-      # which is rejected by stable Cargo and errors out. Sourcing Fish's bundled completion
-      # restores full, rich subcommands, flags, and workspace completions.
-      source $__fish_data_dir/completions/cargo.fish
+
+    # Native Brush TOML configuration: live syntax highlighting, WezTerm OSC 133
+    # shell integration, and zsh-style precmd/preexec hooks.
+    "brush/config.toml".text = ''
+      [ui]
+      syntax-highlighting = true
+
+      [experimental]
+      terminal-shell-integration = true
+      zsh-hooks = true
     '';
   };
 }

@@ -7,12 +7,14 @@
       enableFishIntegration = false;
       enableZshIntegration = false;
     };
-    fish.enable = true;
     compsize.enable = true;
   };
 
+  environment.shells = [ pkgs.brush ];
+
   environment.systemPackages = [
     # core cli
+    pkgs.brush
     pkgs.curl
     pkgs.wget
     pkgs.git

@@ -2,7 +2,7 @@
 {
   users.users.${username} = {
     isNormalUser = true;
-    shell = pkgs.fish;
+    shell = pkgs.brush;
     extraGroups = [
       "networkmanager"
       "wheel"

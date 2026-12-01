@@ -81,7 +81,7 @@ in
         "wezterm-gui"
         "zellij"
         "\\.hx-wrapped"
-        "fish"
+        "brush"
         "bash"
         "sshd"
         "\\.xdg-desktop-po)$"

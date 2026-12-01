@@ -59,11 +59,11 @@ layout {
     // Tab 3: Editor
     tab name="Editor" {
         pane split_direction="horizontal" {
-            pane command="fish" name="Helix" {
-                args "-c" "hx .; exec fish"
+            pane command="brush" name="Helix" {
+                args "-c" "hx .; exec brush"
             }
-            pane command="fish" name="File Manager" size="50%" {
-                args "-c" "yazi; exec fish"
+            pane command="brush" name="File Manager" size="50%" {
+                args "-c" "yazi; exec brush"
             }
         }
     }
