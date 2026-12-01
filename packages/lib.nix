@@ -11,11 +11,13 @@
       appId,
       command,
       extraArgs ? [ ],
+      preExec ? "",
       runtimeInputs ? [ ],
     }:
     writeShellApplication {
       inherit name runtimeInputs;
       text = ''
+        ${preExec}
         exec ${raise-or-run}/bin/raise-or-run ${
           lib.escapeShellArgs (extraArgs ++ [ appId ] ++ command)
         } "$@"

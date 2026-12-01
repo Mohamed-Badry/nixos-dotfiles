@@ -19,9 +19,12 @@ in
     name = "toggle-scratchpad";
     appId = "scratchpad";
     extraArgs = [ "--close" ];
+    preExec = ''cd "$HOME/dotfiles" 2>/dev/null || true'';
     command = [
       "${pkgs.wezterm}/bin/wezterm"
       "start"
+      "--cwd"
+      "."
       "--class"
       "scratchpad"
       "--"

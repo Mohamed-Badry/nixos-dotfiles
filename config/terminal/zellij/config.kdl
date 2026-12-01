@@ -3,12 +3,6 @@
 //
 
 keybinds clear-defaults=true {
-    normal {
-        bind "enter" {
-            WriteChars "\u{000D}";
-            MessagePlugin "autolock" {};
-        }
-    }
     locked {
         bind "Ctrl g" { SwitchToMode "normal"; }
         bind "Alt z" {
@@ -269,9 +263,9 @@ keybinds clear-defaults=true {
 plugins {
     about location="zellij:about"
     autolock location="file:~/.config/zellij/plugins/zellij-autolock.wasm" {
-        triggers "hx|helix|antigravity|agy|codex|opencode|opencode2|zellij-agent|rtk|nvim|vim|git|fzf"
-        reaction_seconds "0.3"
-        print_to_log false
+        lock_regex ".*"
+        ignore_regex "^(zellij|brush|sh|ash|dash|bash|zsh|fish|ksh|mksh|csh|tcsh|nu|xonsh|elvish|pwsh|powershell|cmd|ls|lsd|eza|starship|direnv|\\(atuin\\)|atuin history start.*)(\\.exe)?$"
+        log_level "warn"
     }
     attention location="file:~/.config/zellij/plugins/zellij-attention.wasm" {
         enabled "true"

@@ -46,10 +46,7 @@ in
       "zellij/themes".source = config.lib.my.dotfile "terminal/zellij/themes";
       "zellij/layouts".source = config.lib.my.dotfile "terminal/zellij/layouts";
       "zellij/plugins/zjstatus.wasm".source = pkgs.zellijPlugins.zjstatus;
-      "zellij/plugins/zellij-autolock.wasm".source = pkgs.fetchurl {
-        url = "https://github.com/fresh2dev/zellij-autolock/releases/download/0.3.0/zellij-autolock.wasm";
-        hash = "sha256-IX4HG3hZge/aSAsnnRqY6G2iGXHPC8ft1F+LfGNZqwI=";
-      };
+      "zellij/plugins/zellij-autolock.wasm".source = pkgs.zellijPlugins.autolock;
       "zellij/plugins/zellij-attention.wasm".source = pkgs.fetchurl {
         url = "https://github.com/KiryuuLight/zellij-attention/releases/download/v0.3.1/zellij-attention.wasm";
         hash = "sha256-QgkzerYacxRI7HMzYvPvaZqQW7tcARKpOm1hY2D9ci8=";
