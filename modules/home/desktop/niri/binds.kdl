@@ -101,12 +101,11 @@ binds {
     Mod+Backslash hotkey-overlay-title="Center Column" { center-column; }
     Mod+Ctrl+Backslash hotkey-overlay-title="Center Visible Columns" { center-visible-columns; }
 
-    // #"Screenshots & Recording"
+    // #"Screenshots"
     Print hotkey-overlay-title="Screenshot Full Screen" { screenshot; }
     Alt+Print hotkey-overlay-title="Screenshot Focused Window" { screenshot-window; }
     Ctrl+Print hotkey-overlay-title="Copy Snipping Area to Clipboard" { spawn "screenshot-snip" "copy"; }
     Mod+Shift+Print hotkey-overlay-title="Snip & Annotate (Satty)" { spawn "screenshot-snip" "annotate"; }
-    Mod+Ctrl+Print hotkey-overlay-title="Toggle OBS Recording" { spawn "obs-toggle-record"; }
 
     // #"Media & Audio"
     Mod+Z hotkey-overlay-title="Previous Track" { spawn "smart-playerctl" "previous"; }

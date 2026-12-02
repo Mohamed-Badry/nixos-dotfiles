@@ -19,7 +19,6 @@
     pkgs.myPkgs.focus-mail
     pkgs.myPkgs.focus-zen
     pkgs.myPkgs.niri-maximize-or-unfloat
-    pkgs.myPkgs.obs-toggle-record
     pkgs.myPkgs.raise-or-run
     pkgs.myPkgs.screenshot-snip
     pkgs.myPkgs.smart-playerctl

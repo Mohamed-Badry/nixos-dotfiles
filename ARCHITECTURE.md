@@ -49,7 +49,6 @@ Where things live in this repo, plus custom tweaks and non-default behaviors wor
 │       ├── jj-status.nix                Jujutsu prompt/status helper
 │       ├── launch-zen-vesktop.nix       opens Zen + Vesktop together
 │       ├── niri-maximize-or-unfloat.nix unfloats if needed and maximizes column
-│       ├── obs-toggle-record.nix        OBS recording toggle
 │       ├── raise-or-run.nix             focus/minimize toggle helper for app scripts
 │       ├── screenshot-snip.nix          slurp + grim clipboard/Satty snip helper
 │       ├── smart-playerctl.nix          switches & controls active media players

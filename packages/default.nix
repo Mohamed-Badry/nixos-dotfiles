@@ -36,7 +36,6 @@ in
       "scratchpad"
     ];
   };
-  obs-toggle-record = callPackage ./scripts/obs-toggle-record.nix { };
   mic-calibrate = callPackage ./scripts/mic-calibrate.nix { };
   jj-status = callPackage ./scripts/jj-status.nix { };
   zellij-agent = callPackage ./scripts/zellij-agent.nix { };
