@@ -353,7 +353,13 @@ default_layout "dev"
 //   - true (default, enabled)
 //   - false
 // 
-pane_frames false
+pane_frames true
+ui {
+    pane_frames {
+        rounded_corners true
+        hide_session_name true
+    }
+}
 stacked_pane_list false
  
 // When attaching to an existing session with other users,
@@ -558,3 +564,4 @@ show_startup_tips false
 // Note: be sure to escape backslashes and similar characters properly
 // post_command_discovery_hook "echo $RESURRECT_COMMAND | sed <your_regex_here>"
 post_command_discovery_hook "zellij-agent resurrect"
+on_quit "quit"
