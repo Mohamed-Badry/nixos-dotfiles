@@ -56,6 +56,7 @@ let
         sub="''${other_mime#image/}"
         sub="''${sub%%+*}"
         sub="''${sub%%;*}"
+        sub=$(printf '%s' "$sub" | tr -cd 'a-zA-Z0-9_-' | cut -c1-16)
         ext="''${sub:-img}"
       fi
     fi
