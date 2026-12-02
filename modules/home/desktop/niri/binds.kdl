@@ -18,6 +18,8 @@ binds {
     Mod+V hotkey-overlay-title="Clipboard History" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
     Mod+Shift+C hotkey-overlay-title="Color Picker" { spawn "hyprpicker" "-a"; }
     Mod+Grave hotkey-overlay-title="Toggle Scratchpad" { spawn "toggle-scratchpad"; }
+    Mod+S hotkey-overlay-title="Toggle Dictation (Handy)" { spawn "handy" "--toggle-transcription"; }
+    Mod+Shift+S hotkey-overlay-title="Cancel Dictation (Handy)" { spawn "handy" "--cancel"; }
     Mod+Ctrl+S hotkey-overlay-title="Launch Workspace Apps" { spawn "autostart-apps"; }
 
     // #"Session & System"

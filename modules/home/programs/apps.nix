@@ -30,6 +30,9 @@
       pkgs.pwvucontrol
       pkgs.ffmpeg
       pkgs.oxipng
+      pkgs.handy
+      pkgs.wtype
+      pkgs.dotool
 
       # dev tools
       pkgs.gcc
