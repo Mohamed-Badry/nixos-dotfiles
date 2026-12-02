@@ -2,10 +2,18 @@
   config,
   pkgs,
   lib,
+  username,
   ...
 }:
 {
-  home.packages = [ pkgs.rmpc ];
+  home = {
+    packages = [ pkgs.rmpc ];
+    file."Music".source = config.lib.file.mkOutOfStoreSymlink "/media/${username}/grind/Music";
+    sessionVariables = {
+      MPD_HOST = lib.mkForce "${config.home.homeDirectory}/.config/mpd/socket";
+      MPD_PORT = lib.mkForce "";
+    };
+  };
 
   xdg.configFile."rmpc".source = config.lib.my.dotfile "rmpc";
 
@@ -27,10 +35,6 @@
   systemd.user.services = {
     mpd.Unit.Wants = [ "mpd-mpris.service" ];
     mpd-mpris.Unit.PartOf = [ "mpd.service" ];
-  };
-  home.sessionVariables = {
-    MPD_HOST = lib.mkForce "${config.home.homeDirectory}/.config/mpd/socket";
-    MPD_PORT = lib.mkForce "";
   };
   systemd.user.sessionVariables = {
     MPD_HOST = lib.mkForce "${config.home.homeDirectory}/.config/mpd/socket";
