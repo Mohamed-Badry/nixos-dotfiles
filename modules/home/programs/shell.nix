@@ -66,7 +66,7 @@
         for _dir in "$HOME/.local/bin" "$BUN_INSTALL/bin"; do
           case ":$PATH:" in
             *":$_dir:"*) ;;
-            *) export PATH="$_dir:$PATH" ;;
+            *) export PATH="$PATH:$_dir" ;;
           esac
         done
         unset _dir

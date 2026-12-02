@@ -77,7 +77,7 @@ writeShellApplication {
         cd "$real_cwd"
         export PWD="$real_cwd"
         export BUN_INSTALL="$HOME/.bun"
-        export PATH="$BUN_INSTALL/bin:$HOME/.local/bin:$PATH"
+        export PATH="$PATH:$BUN_INSTALL/bin:$HOME/.local/bin"
         direnv exec . "''${cmd[@]}" || true
         exec brush
         ;;
