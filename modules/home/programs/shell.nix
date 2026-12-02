@@ -38,7 +38,7 @@
       ];
       shellAliases = {
         edit = "hx";
-        shx = "sudo hx";
+        shx = "sudoedit";
         zj = "zellij";
         cat = "bat --no-pager";
         ls = "eza --icons=always";
