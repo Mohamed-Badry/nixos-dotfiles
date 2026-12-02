@@ -12,6 +12,13 @@ let
   // lib.optionalAttrs (email != null) {
     inherit email;
   };
+
+  gitSigningConfig = {
+    gpg.format = "ssh";
+    user.signingkey = "~/.ssh/id_ed25519.pub";
+    commit.gpgsign = true;
+    tag.gpgsign = true;
+  };
 in
 {
   programs = {
@@ -23,6 +30,22 @@ in
         core.editor = "hx";
         pull.rebase = true;
       };
+      # Only auto-sign repos with a GitHub remote so repos on other hosts
+      # are never signed by the main key.
+      includes = [
+        {
+          condition = "hasconfig:remote.*.url:git@github.com:*/**";
+          contents = gitSigningConfig;
+        }
+        {
+          condition = "hasconfig:remote.*.url:ssh://git@github.com/**";
+          contents = gitSigningConfig;
+        }
+        {
+          condition = "hasconfig:remote.*.url:https://github.com/**";
+          contents = gitSigningConfig;
+        }
+      ];
     };
 
     jujutsu = {
@@ -32,6 +55,11 @@ in
         ui = {
           default-command = "log";
           editor = "hx";
+        };
+        signing = {
+          behavior = "drop";
+          backend = "ssh";
+          key = "~/.ssh/id_ed25519.pub";
         };
         aliases = {
           cat = [
@@ -67,6 +95,12 @@ in
             ""
           ];
         };
+      }
+      // lib.optionalAttrs (email != null) {
+        # Sign on push only for commits authored with the main flake email,
+        # so repos with an overridden local user.email are never signed by
+        # the main key.
+        revsets.git-sign-on-push = ''~signed() & author_email(exact-i:"${email}")'';
       };
     };
 
