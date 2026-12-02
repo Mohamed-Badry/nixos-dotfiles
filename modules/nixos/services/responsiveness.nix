@@ -175,13 +175,15 @@ in
   # Grant PipeWire/WirePlumber native realtime priority via PAM limits instead
   # of rtkit-daemon: apps using fastframe_audio::realtime (e.g. zapfast) hook
   # into RTKit and get SIGKILLed by the 200ms RLIMIT_RTTIME watchdog on audio
-  # output. Requires a fresh session login to propagate to user@1000.service.
+  # output. Keep rtprio below kernel RT threads (90-99) and cap memlock at 2 GiB
+  # so a misbehaving process cannot pin all system RAM. Requires a fresh session
+  # login to propagate to user@1000.service.
   security.pam.loginLimits = [
     {
       domain = "@audio";
       type = "-";
       item = "rtprio";
-      value = "95";
+      value = "88";
     }
     {
       domain = "@audio";
@@ -193,7 +195,7 @@ in
       domain = "@audio";
       type = "-";
       item = "memlock";
-      value = "unlimited";
+      value = "2097152";
     }
   ];
 
