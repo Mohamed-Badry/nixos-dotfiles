@@ -30,7 +30,7 @@ matches:
       - name: ip
         type: shell
         params:
-          cmd: "curl -s ifconfig.me"
+          cmd: "curl -fsS --max-time 3 https://api.ipify.org | grep -Eo '^[0-9a-fA-F:.]+$' | head -n 1 | tr -d '\\n'"
 
   # hidden forced rtl symbol
   - trigger: ":rtl"
