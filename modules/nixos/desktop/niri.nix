@@ -19,13 +19,6 @@
   };
 
   services = {
-    xserver = {
-      enable = true;
-      xkb.layout = "us,ara";
-      desktopManager.xterm.enable = false;
-      excludePackages = [ pkgs.xterm ];
-    };
-
     # Enable udisks2 and gvfs so file managers can auto-detect and mount disks
     gvfs.enable = true;
     udisks2.enable = true;
