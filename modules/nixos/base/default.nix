@@ -33,10 +33,7 @@
         "flakes"
       ];
       auto-optimise-store = true;
-      trusted-users = [
-        "root"
-        "@wheel"
-      ];
+      trusted-users = [ "root" ];
       extra-substituters = [
         "https://noctalia.cachix.org"
         "https://cache.numtide.com"
