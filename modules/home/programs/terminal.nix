@@ -12,6 +12,13 @@ in
     helix = {
       enable = true;
       package = pkgs.myPkgs.helix-wrapped;
+      extraPackages = [
+        pkgs.rust-analyzer
+        pkgs.ruff
+        pkgs.ty
+        pkgs.nil
+        pkgs.nixfmt
+      ];
     };
     zellij.enable = true;
     wezterm.enable = true;
@@ -20,6 +27,7 @@ in
   home = {
     sessionVariables = {
       TERMINAL = terminal.command;
+      RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
     };
 
     packages = [

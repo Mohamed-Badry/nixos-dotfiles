@@ -140,6 +140,46 @@
               just
             ];
           };
+
+          rust = pkgs.mkShell {
+            packages = with pkgs; [
+              rustc
+              cargo
+              clippy
+              rustfmt
+              rust-analyzer
+              pkg-config
+              openssl
+              just
+            ];
+            RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+          };
+
+          python = pkgs.mkShell {
+            packages = with pkgs; [
+              python3
+              uv
+              ruff
+              ty
+              just
+            ];
+          };
+
+          typst = pkgs.mkShell {
+            packages = with pkgs; [
+              typst
+              tinymist
+              just
+            ];
+          };
+
+          web = pkgs.mkShell {
+            packages = with pkgs; [
+              bun
+              biome
+              just
+            ];
+          };
         }
       );
 

@@ -1,4 +1,9 @@
-{ hostname, ... }:
+{
+  hostname,
+  inputs,
+  pkgs,
+  ...
+}:
 {
   networking = {
     hostName = hostname;
@@ -16,6 +21,10 @@
   nixpkgs.config.allowUnfree = true;
   nix = {
     buildLogRetention = "30d";
+    registry = {
+      nixpkgs.flake = inputs.nixpkgs;
+      dotfiles.flake = inputs.self;
+    };
     settings = {
       keep-outputs = true;
       keep-derivations = true;
@@ -47,7 +56,19 @@
     state-home = "$HOME/.local/state";
   };
 
-  system.stateVersion = "26.05";
+  system = {
+    stateVersion = "26.05";
+    extraDependencies =
+      let
+        shells = inputs.self.devShells.${pkgs.stdenv.hostPlatform.system};
+      in
+      [
+        shells.default.inputDerivation
+        shells.rust.inputDerivation
+        shells.python.inputDerivation
+        shells.typst.inputDerivation
+      ];
+  };
 
   systemd.settings.Manager = {
     DefaultTimeoutStopSec = 10;
