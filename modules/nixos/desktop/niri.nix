@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  username,
   ...
 }:
 {
@@ -33,8 +34,20 @@
     ];
   };
 
-  systemd.user.services.xdg-desktop-portal-gnome.wantedBy = [ "graphical-session.target" ];
-  systemd.user.services.xdg-desktop-portal-gtk.wantedBy = [ "graphical-session.target" ];
+  # Home Manager boot activation runs dconfSettings without XDG_RUNTIME_DIR,
+  # causing gvfsd-fuse to fall back to ~/.gvfs and crash on bus teardown,
+  # leaving a stale FUSE mount that blocks Thunar from opening $HOME.
+  systemd = {
+    services."home-manager-${username}".environment = {
+      GIO_USE_VFS = "local";
+      GVFS_DISABLE_FUSE = "1";
+    };
+
+    user.services = {
+      xdg-desktop-portal-gnome.wantedBy = [ "graphical-session.target" ];
+      xdg-desktop-portal-gtk.wantedBy = [ "graphical-session.target" ];
+    };
+  };
 
   programs.niri.enable = true;
 
