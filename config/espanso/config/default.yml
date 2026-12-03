@@ -10,3 +10,6 @@ keyboard_layout:
 
 # Double-tap ALT to toggle Espanso on/off
 toggle_key: ALT
+
+# Disable the default ALT+Space search bar shortcut
+search_shortcut: off
