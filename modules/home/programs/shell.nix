@@ -321,10 +321,6 @@
     "brush/config.toml".text = ''
       [ui]
       syntax-highlighting = true
-
-      [experimental]
-      terminal-shell-integration = true
-      zsh-hooks = true
     '';
   };
 }
