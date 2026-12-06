@@ -103,6 +103,28 @@ binds {
     Mod+Backslash hotkey-overlay-title="Center Column" { center-column; }
     Mod+Ctrl+Backslash hotkey-overlay-title="Center Visible Columns" { center-visible-columns; }
 
+    // #"Mouse"
+    Mod+WheelScrollDown hotkey-overlay-title="Focus Column Left" { focus-column-left; }
+    Mod+WheelScrollUp hotkey-overlay-title="Focus Column Right" { focus-column-right; }
+    Mod+Shift+WheelScrollDown hotkey-overlay-title="Move Column Left" { move-column-left; }
+    Mod+Shift+WheelScrollUp hotkey-overlay-title="Move Column Right" { move-column-right; }
+
+    Mod+WheelScrollRight hotkey-overlay-title="Focus Column Right" { focus-column-right; }
+    Mod+WheelScrollLeft hotkey-overlay-title="Focus Column Left" { focus-column-left; }
+    Mod+Shift+WheelScrollRight hotkey-overlay-title="Move Column Right" { move-column-right; }
+    Mod+Shift+WheelScrollLeft hotkey-overlay-title="Move Column Left" { move-column-left; }
+
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 hotkey-overlay-title="Focus Workspace Down" { focus-workspace-down; }
+    Mod+Ctrl+WheelScrollUp cooldown-ms=150 hotkey-overlay-title="Focus Workspace Up" { focus-workspace-up; }
+    Mod+Ctrl+Shift+WheelScrollDown cooldown-ms=150 hotkey-overlay-title="Move Column to Workspace Down" { move-column-to-workspace-down; }
+    Mod+Ctrl+Shift+WheelScrollUp cooldown-ms=150 hotkey-overlay-title="Move Column to Workspace Up" { move-column-to-workspace-up; }
+
+    Mod+MouseMiddle hotkey-overlay-title="Center Column" { center-column; }
+    Mod+MouseForward hotkey-overlay-title="Focus Column Right" { focus-column-right; }
+    Mod+MouseBack hotkey-overlay-title="Focus Column Left" { focus-column-left; }
+    Mod+Shift+MouseForward hotkey-overlay-title="Move Column Right" { move-column-right; }
+    Mod+Shift+MouseBack hotkey-overlay-title="Move Column Left" { move-column-left; }
+
     // #"Screenshots"
     Print hotkey-overlay-title="Screenshot Full Screen" { screenshot; }
     Alt+Print hotkey-overlay-title="Screenshot Focused Window" { screenshot-window; }

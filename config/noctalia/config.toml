@@ -348,6 +348,8 @@ end = [
 
 [bar.main.dead_zone.actions]
 middle = "notification-dnd-toggle"
+scroll_up = "exec niri msg action focus-column-right"
+scroll_down = "exec niri msg action focus-column-left"
 
 [[bar.main.capsule_group]]
 id = "g1"
