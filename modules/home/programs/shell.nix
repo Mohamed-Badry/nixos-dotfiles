@@ -12,7 +12,8 @@
     # word-by-word on Alt+F / Alt+Right / Ctrl+Right without overriding mid-line
     # movement. Keep Brush-only overrides here so standard Bash stays clean.
     ".brushrc".text = ''
-      # Brush-only interactive overrides go here (sourced after ~/.bashrc).
+      # Brush-only interactive overrides (sourced after ~/.bashrc).
+      shopt -s nocaseglob
     '';
   };
 
