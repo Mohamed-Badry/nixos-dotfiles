@@ -5,6 +5,7 @@
   services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.nvidia = {
+    dynamicBoost.enable = true;
     modesetting.enable = true;
     powerManagement.enable = false;
     powerManagement.finegrained = false;
