@@ -123,11 +123,18 @@ window-rule {
 
 window-rule {
     match app-id="zen"
+    exclude title="^Picture-in-Picture$"
     open-on-workspace "web"
     open-focused true
     default-column-width {
         proportion 0.967
     }
+}
+
+window-rule {
+    match app-id="zen" title="^Picture-in-Picture$"
+    open-floating true
+    default-floating-position x=12 y=12 relative-to="top-right"
 }
 
 window-rule {
