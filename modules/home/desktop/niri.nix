@@ -19,6 +19,7 @@
     pkgs.myPkgs.focus-mail
     pkgs.myPkgs.focus-zen
     pkgs.myPkgs.niri-maximize-or-unfloat
+    pkgs.myPkgs.niri-privacy
     pkgs.myPkgs.raise-or-run
     pkgs.myPkgs.screenshot-snip
     pkgs.myPkgs.smart-playerctl
@@ -33,6 +34,12 @@
     if [ ! -f "$HOME/.config/niri/noctalia.kdl" ]; then
       mkdir -p "$HOME/.config/niri"
       touch "$HOME/.config/niri/noctalia.kdl"
+    fi
+  '';
+
+  home.activation.seedNiriPrivacyKdl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ ! -f "$HOME/.config/niri/privacy.kdl" ]; then
+      ${pkgs.myPkgs.niri-privacy}/bin/niri-privacy init
     fi
   '';
 

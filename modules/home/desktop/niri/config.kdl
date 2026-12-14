@@ -46,6 +46,7 @@ output "eDP-1" {
 
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_RUNTIME_DIR" "DISPLAY" "SSH_AUTH_SOCK" "GNOME_KEYRING_CONTROL"
 spawn-at-startup "niri-float-sticky"
+spawn-at-startup "niri-privacy" "on" "--quiet"
 spawn-at-startup "thunar" "--daemon"
 spawn-at-startup "vesktop" "--start-minimized"
 spawn-at-startup "handy" "--start-hidden"
@@ -149,4 +150,6 @@ window-rule {
     open-floating true
     open-focused false
 }
+
+include optional=true "privacy.kdl"
 
