@@ -16,7 +16,7 @@
   pipewire,
 }:
 let
-  version = "0.22.0";
+  version = "0.22.1";
   runtimeLibs = [
     alsa-lib
     libxkbcommon
@@ -35,7 +35,7 @@ stdenv.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/crmne/zapfast/releases/download/v${version}/zapfast-v${version}-x86_64-unknown-linux-gnu.tar.gz";
-    hash = "sha256-nZfqfHhikvmrQmKgzH/aBkZAYByRt9iCjO1od16jFYw=";
+    hash = "sha256-5lWMkT3SftAh8lfLd6JP8+K/YEy0IOYMAkmJJtrjAJw=";
   };
 
   nativeBuildInputs = [
