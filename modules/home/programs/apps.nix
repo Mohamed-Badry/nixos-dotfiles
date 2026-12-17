@@ -33,6 +33,7 @@
       pkgs.handy
       pkgs.wtype
       pkgs.dotool
+      pkgs.photocraft
 
       # dev tools
       pkgs.gcc
