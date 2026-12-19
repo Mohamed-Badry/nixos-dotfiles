@@ -49,17 +49,17 @@ let
 
           substituteInPlace lib/ui/controls/button.cpp \
             --replace-fail 'm_palette.normal.bg.alpha *= m_surfaceOpacity;' \
-                           'const float effOpacity = (m_variant == ButtonVariant::Primary || m_variant == ButtonVariant::TabActive) ? std::clamp(m_surfaceOpacity + 0.36F, 0.76F, 0.85F) : m_surfaceOpacity; m_palette.normal.bg.alpha *= effOpacity;'
+                           'const float effOpacity = (m_variant == ButtonVariant::Primary || (m_variant == ButtonVariant::Tab && m_selected)) ? std::clamp(m_surfaceOpacity + 0.36F, 0.76F, 0.85F) : m_surfaceOpacity; m_palette.normal.bg.alpha *= effOpacity;'
 
           substituteInPlace lib/ui/controls/input.cpp \
             --replace-fail 'focused ? resolved(ColorRole::Surface, m_surfaceOpacity) : resolved(m_surfaceRole, m_surfaceOpacity)' \
                            'resolved(m_surfaceRole, m_surfaceOpacity)'
 
           substituteInPlace src/shell/launcher/launcher_panel.cpp \
-            --replace-fail 'm_row->setFill(colorSpecFromRole(ColorRole::Primary));' \
-                           'm_row->setFill(colorSpecFromRole(ColorRole::Primary, 0.78F));' \
-            --replace-fail 'm_col->setFill(colorSpecFromRole(ColorRole::Primary));' \
-                           'm_col->setFill(colorSpecFromRole(ColorRole::Primary, 0.78F));'
+            --replace-fail 'm_row->setFill(colors.fill);' \
+                           'm_row->setFill(m_selected ? scaleAlpha(colors.fill, 0.78F) : colors.fill);' \
+            --replace-fail 'm_col->setFill(m_style.startMenu && !m_selected && !m_hovered ? scaleAlpha(colors.fill, 0.35F) : colors.fill);' \
+                           'm_col->setFill(m_style.startMenu && !m_selected && !m_hovered ? scaleAlpha(colors.fill, 0.35F) : (m_selected ? scaleAlpha(colors.fill, 0.78F) : colors.fill));'
 
           substituteInPlace src/shell/wallpaper/panel/wallpaper_tile.cpp \
             --replace-fail 'ColorSpec frameBg = colorSpecFromRole(ColorRole::SurfaceContainer);' \
