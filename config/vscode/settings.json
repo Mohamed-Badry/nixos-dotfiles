@@ -104,6 +104,7 @@
   "[rust]": {
     "editor.defaultFormatter": "rust-lang.rust-analyzer",
   },
+  "rust-analyzer.cachePriming.enable": false,
   "github.copilot.enable": {
     "*": false,
     "plaintext": false,
