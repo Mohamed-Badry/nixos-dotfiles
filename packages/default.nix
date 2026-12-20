@@ -37,7 +37,6 @@ in
     ];
   };
   mic-calibrate = callPackage ./scripts/mic-calibrate.nix { };
-  jj-status = callPackage ./scripts/jj-status.nix { };
   zellij-agent = callPackage ./scripts/zellij-agent.nix { };
   helix-wrapped = callPackage ./scripts/helix-wrapped.nix { };
   yt-dlp-wrapped = callPackage ./scripts/yt-dlp-wrapped.nix { };

@@ -29,10 +29,6 @@ in
       TERMINAL = terminal.command;
       RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
     };
-
-    packages = [
-      pkgs.myPkgs.jj-status
-    ];
   };
 
   xdg = {

@@ -46,7 +46,6 @@ Where things live in this repo, plus custom tweaks and non-default behaviors wor
 │   └── scripts/                         helper scripts for Niri & ASUS hardware
 │       ├── autostart-apps.nix           sets up workspaces and launches ZapFast, Vesktop, Zen
 │       ├── helix-wrapped.nix            direnv-aware Helix wrapper
-│       ├── jj-status.nix                Jujutsu prompt/status helper
 │       ├── launch-zen-vesktop.nix       opens Zen + Vesktop together
 │       ├── niri-maximize-or-unfloat.nix unfloats if needed and maximizes column
 │       ├── raise-or-run.nix             focus/minimize toggle helper for app scripts
