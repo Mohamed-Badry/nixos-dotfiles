@@ -6,6 +6,13 @@
     dockerCompat = true;
     # Enable container name resolution on the default network
     defaultNetwork.settings.dns_enabled = true;
+
+  };
+  virtualisation.containers = {
+    enable = true;
+    registries.settings = {
+      unqualified-search-registries = [ "docker.io" ];
+    };
   };
 
   environment.systemPackages = with pkgs; [
