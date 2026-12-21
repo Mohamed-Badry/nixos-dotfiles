@@ -34,12 +34,6 @@
               # Task runner
               just
             ];
-
-            shellHook = ''
-              echo "🐍 Python dev environment loaded"
-              echo "   python: $(python3 --version)"
-              echo "   uv:     $(uv --version)"
-            '';
           };
         }
       );

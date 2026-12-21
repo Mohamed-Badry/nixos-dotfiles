@@ -27,11 +27,6 @@
               tinymist
               just
             ];
-
-            shellHook = ''
-              echo "📄 Typst environment loaded"
-              echo "   typst: $(typst --version)"
-            '';
           };
         }
       );

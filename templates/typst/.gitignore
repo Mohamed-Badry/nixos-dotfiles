@@ -1,0 +1,17 @@
+# Nix & direnv
+.direnv/
+result
+result-*
+
+# Typst build output
+*.pdf
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor
+.DS_Store
+*.swp
+*~

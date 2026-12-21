@@ -32,12 +32,6 @@
               # Task runner
               just
             ];
-
-            shellHook = ''
-              echo "🌐 Web dev environment loaded"
-              echo "   bun:   $(bun --version)"
-              echo "   biome: $(biome --version)"
-            '';
           };
         }
       );

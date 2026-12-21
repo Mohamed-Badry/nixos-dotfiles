@@ -43,12 +43,6 @@
             ];
 
             RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
-
-            shellHook = ''
-              echo "🦀 Rust dev environment loaded"
-              echo "   rustc: $(rustc --version)"
-              echo "   cargo: $(cargo --version)"
-            '';
           };
         }
       );
