@@ -41,6 +41,7 @@
         edit = "hx";
         shx = "sudoedit";
         zj = "zellij";
+        chafa = "chafa -f kitty";
         cat = "bat --no-pager";
         ls = "eza --icons=always";
         ll = "eza -alF --icons=always";

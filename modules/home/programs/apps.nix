@@ -50,6 +50,7 @@
 
       # cli utilities
       pkgs.bottom
+      pkgs.chafa
       pkgs.dua
       pkgs.skim
       pkgs.sem
