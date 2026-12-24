@@ -34,6 +34,9 @@
     ];
   };
 
+  # GUI backend required by thunar-archive-plugin (ships org.gnome.FileRoller.tap)
+  environment.systemPackages = [ pkgs.file-roller ];
+
   # Home Manager boot activation runs dconfSettings without XDG_RUNTIME_DIR,
   # causing gvfsd-fuse to fall back to ~/.gvfs and crash on bus teardown,
   # leaving a stale FUSE mount that blocks Thunar from opening $HOME.
