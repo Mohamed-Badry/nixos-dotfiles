@@ -52,9 +52,4 @@ in
     appId = "zen";
     command = [ "zen" ];
   };
-  focus-mail = mkFocusScript {
-    name = "focus-mail";
-    appId = "mailspring";
-    command = [ "mailspring" ];
-  };
 }

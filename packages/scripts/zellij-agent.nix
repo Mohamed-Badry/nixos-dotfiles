@@ -16,8 +16,6 @@ writeShellApplication {
     libnotify
   ];
   text = ''
-    set -euo pipefail
-
     send_alert() {
       local state="$1" agent="$2" summary="$3" cwd="''${4:-$PWD}"
 
@@ -52,12 +50,11 @@ writeShellApplication {
         base="$(basename "''${cmd%% *}")"
         case "$base" in
           zellij-agent) printf '%s\n' "$cmd" ;;
-          zellij-resume-agent) printf '%s\n' "''${cmd/zellij-resume-agent /zellij-agent resume }" ;;
           agy|.agy-wrapped|antigravity|antigravity-cli|.antigravity-cli-wrapped)
             printf '%s\n' "zellij-agent resume agy" ;;
           opencode|opencode2|.opencode-wrapped|.opencode2-wrapped)
             printf '%s\n' "zellij-agent resume opencode" ;;
-          brush|fish)
+          brush)
             case "$cmd" in
               *"-- agy"*|*"\"--\" \"agy\""*) printf '%s\n' "zellij-agent resume agy" ;;
               *"-- opencode"*|*"\"--\" \"opencode"*) printf '%s\n' "zellij-agent resume opencode" ;;

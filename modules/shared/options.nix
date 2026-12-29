@@ -28,11 +28,6 @@
         default = "org.wezfurlong.wezterm";
         description = "Icon name for the default terminal.";
       };
-      appId = lib.mkOption {
-        type = lib.types.str;
-        default = "org.wezfurlong.wezterm";
-        description = "Wayland app_id of the default terminal.";
-      };
     };
   };
 }

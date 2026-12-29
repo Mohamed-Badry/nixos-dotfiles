@@ -44,7 +44,6 @@ in
 
       "helix/config.toml".source = ../../../config/terminal/helix/config.toml;
       "helix/languages.toml".source = ../../../config/terminal/helix/languages.toml;
-      "helix/themes/cosmic_red.toml".source = ../../../config/terminal/helix/themes/cosmic_red.toml;
 
       "zellij/config.kdl".source = config.lib.my.dotfile "terminal/zellij/config.kdl";
       "zellij/themes".source = config.lib.my.dotfile "terminal/zellij/themes";

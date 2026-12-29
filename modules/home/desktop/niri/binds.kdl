@@ -1,7 +1,6 @@
 binds {
     // #"Applications & Panels"
-    Mod+Shift+Space hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }    
-    Mod+Question hotkey-overlay-title="Keybind Cheatsheet" { spawn "noctalia" "msg" "panel-toggle" "kenn/keybind-cheatsheet:cheatsheet"; }
+    Mod+Shift+Space hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+Slash hotkey-overlay-title="Keybind Cheatsheet" { spawn "noctalia" "msg" "panel-toggle" "kenn/keybind-cheatsheet:cheatsheet"; }
     Mod+Shift+Slash hotkey-overlay-title="Keybind Cheatsheet" { spawn "noctalia" "msg" "panel-toggle" "kenn/keybind-cheatsheet:cheatsheet"; }
     Mod+Return hotkey-overlay-title="Terminal (WezTerm)" { spawn "wezterm"; }
@@ -12,7 +11,7 @@ binds {
     Mod+B hotkey-overlay-title="Focus / Launch Zen" { spawn "focus-zen"; }
     Mod+Shift+B hotkey-overlay-title="New Zen Window" { spawn "zen" "--new-window"; }
     Mod+Ctrl+B hotkey-overlay-title="Zen + Vesktop (Tiled)" { spawn "launch-zen-vesktop"; }
-    Mod+Shift+M hotkey-overlay-title="Focus / Launch Mailspring" { spawn "focus-mail"; }
+    Mod+Shift+M hotkey-overlay-title="Focus / Launch Mailspring" { spawn "mailspring"; }
     Mod+E hotkey-overlay-title="File Manager (Thunar)" { spawn "thunar"; }
     Mod+I hotkey-overlay-title="Noctalia Settings" { spawn "noctalia" "msg" "settings-toggle"; }
     Mod+V hotkey-overlay-title="Clipboard History" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }

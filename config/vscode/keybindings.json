@@ -1,4 +1,4 @@
-// Place your key bindings in this file to override the defaultsauto[]
+// Place your key bindings in this file to override the defaults
 [
     {
         "key": "ctrl+shift+f10",
@@ -67,16 +67,8 @@
         "command": "workbench.explorer.fileView.focus"
     },
     {
-        "key": "ctrl+i",
-        "command": "-workbench.view.extension.phind-webview"
-    },
-    {
         "key": "alt+e",
         "command": "pythonEnvironments.focus"
-    },
-    {
-        "key": "alt+i",
-        "command": "workbench.view.extension.phind-webview"
     },
     {
         "key": "shift+enter",
@@ -131,33 +123,7 @@
         "command": "undo"
     },
     {
-        "key": "ctrl+z",
-        "command": "-undo"
-    },
-    {
         "key": "shift+alt+u",
         "command": "redo"
-    },
-    {
-        "key": "ctrl+shift+z",
-        "command": "-redo"
-    },
-    {
-        "key": "ctrl+shift+z",
-        "command": "redo"
-    },
-    {
-        "key": "ctrl+z",
-        "command": "undo"
-    },
-    // {
-    //     "key": "escape",
-    //     "command": "extension.helixKeymap.escapeKey",
-    //     "when": "editorTextFocus"
-    // },
-    // {
-    //     "key": "escape",
-    //     "command": "-extension.helixKeymap.escapeKey",
-    //     "when": "editorTextFocus"
-    // }
+    }
 ]

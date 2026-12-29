@@ -68,7 +68,6 @@ enable_community_templates = true
 community_ids = [
   "antigravity",
   "bat",
-  "codex",
   "discord",
   "fastfetch",
   "fzf",
@@ -82,7 +81,6 @@ community_ids = [
   "vscode",
   "yazi",
   "zapfast",
-  "zed",
   "zellij",
   "zen-browser",
 ]

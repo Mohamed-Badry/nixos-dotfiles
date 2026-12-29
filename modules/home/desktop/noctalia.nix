@@ -94,12 +94,6 @@ in
     settings = configContent;
   };
 
-  home.packages = [
-    pkgs.pulseaudio
-    pkgs.bluez
-    pkgs.coreutils
-  ];
-
   home.activation.seedNoctaliaConfigs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p "$HOME/.config/gtk-3.0"
     if [ ! -f "$HOME/.config/gtk-3.0/noctalia.css" ]; then
@@ -109,7 +103,6 @@ in
     if [ ! -f "$HOME/.config/sioyek/prefs_user.config" ]; then
       touch "$HOME/.config/sioyek/prefs_user.config"
     fi
-    mkdir -p "$HOME/.codex/themes"
     mkdir -p "$HOME/.config/zapfast"
   '';
 }

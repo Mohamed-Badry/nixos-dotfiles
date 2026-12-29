@@ -16,7 +16,6 @@
 
     # niri scripts
     pkgs.myPkgs.autostart-apps
-    pkgs.myPkgs.focus-mail
     pkgs.myPkgs.focus-zen
     pkgs.myPkgs.niri-maximize-or-unfloat
     pkgs.myPkgs.niri-privacy
