@@ -127,7 +127,7 @@ let
       cp -r usr/share/* "$out/share/"
 
       rm -f "$out/share/mailspring/chrome-sandbox"
-      sed -i "s|^Exec=.*|Exec=$out/bin/mailspring %U|" "$out/share/applications/Mailspring.desktop"
+      sed -i -E "s#^Exec=(/usr/bin/)?mailspring([[:space:]]|\$)#Exec=$out/bin/mailspring\2#" "$out/share/applications/Mailspring.desktop"
 
       runHook postInstall
     '';
@@ -150,6 +150,7 @@ in
 wrapRaiseOrRun {
   name = "mailspring";
   pkg = mailspringPinned;
+  raiseOrRunArgs = [ "--close" ];
   extraArgs = [ "--password-store=gnome-libsecret" ];
   desktopFile = "Mailspring.desktop";
 }

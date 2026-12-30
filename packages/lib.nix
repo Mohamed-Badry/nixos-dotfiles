@@ -31,17 +31,29 @@
       binName ? name,
       appId ? binName,
       extraArgs ? [ ],
+      raiseOrRunArgs ? [ ],
       preExec ? "",
       desktopFile ? null,
       runtimeInputs ? [ ],
     }:
     let
-      wrapper = writeShellApplication {
-        name = binName;
+      launcher = writeShellApplication {
+        name = "${binName}-launch";
         inherit runtimeInputs;
         text = ''
           ${preExec}
-          exec ${raise-or-run}/bin/raise-or-run ${lib.escapeShellArg appId} ${pkg}/bin/${binName} ${lib.escapeShellArgs extraArgs} "$@"
+          exec ${pkg}/bin/${binName} ${lib.escapeShellArgs extraArgs} "$@"
+        '';
+      };
+      wrapper = writeShellApplication {
+        name = binName;
+        text = ''
+          if [ "$#" -gt 0 ]; then
+            exec ${launcher}/bin/${binName}-launch "$@"
+          fi
+          exec ${raise-or-run}/bin/raise-or-run ${
+            lib.escapeShellArgs (raiseOrRunArgs ++ [ appId ])
+          } ${launcher}/bin/${binName}-launch
         '';
       };
     in

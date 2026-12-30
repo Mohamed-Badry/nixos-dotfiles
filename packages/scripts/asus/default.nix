@@ -286,7 +286,7 @@ let
 
         apply_aura "$mode" "$color" "$secondary_color" >/dev/null 2>&1 || true
 
-        niri msg action reload-config >/dev/null 2>&1 || true
+        niri msg action load-config-file >/dev/null 2>&1 || true
       }
 
       cmd_profile_switch() {

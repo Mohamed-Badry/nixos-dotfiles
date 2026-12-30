@@ -12,7 +12,7 @@ writeShellApplication {
     coreutils
   ];
   text = ''
-    minimize_method="auto"
+    minimize_method="previous"
 
     while [ "$#" -gt 0 ]; do
       case "$1" in
@@ -51,18 +51,8 @@ writeShellApplication {
         if [ "$minimize_method" = "close" ]; then
           niri msg action focus-window-previous 2>/dev/null || true
           exec niri msg action close-window --id "$win_id"
-        elif [ "$minimize_method" = "previous" ]; then
-          exec niri msg action focus-window-previous
         else
-          case "''${app_id,,}" in
-            mailspring|vesktop|zapfast|scratchpad)
-              niri msg action focus-window-previous 2>/dev/null || true
-              exec niri msg action close-window --id "$win_id"
-              ;;
-            *)
-              exec niri msg action focus-window-previous
-              ;;
-          esac
+          exec niri msg action focus-window-previous
         fi
       else
         exec niri msg action focus-window --id "$win_id"
@@ -77,7 +67,7 @@ writeShellApplication {
             exit 0
           fi
         done
-      ) &
+      ) </dev/null >/dev/null 2>&1 &
       exec "$@"
     fi
   '';
