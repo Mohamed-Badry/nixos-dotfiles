@@ -1,4 +1,10 @@
-{ pkgs, inputs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 {
   programs = {
     nix-index-database.comma.enable = true;
@@ -29,12 +35,14 @@
       # gaming & network
       pkgs.heroic
       pkgs.cloudflare-warp
-      pkgs.myPkgs.perfmode
 
       # agent clis
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.rtk
+    ]
+    ++ lib.optionals config.my.hardware.asus.enable [
+      pkgs.myPkgs.perfmode
     ];
 
     pathsToLink = [ "/share/bash-completion" ];

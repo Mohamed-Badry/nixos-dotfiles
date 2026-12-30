@@ -7,6 +7,13 @@
   '';
 
   powerManagement.resumeCommands = ''
-    ${pkgs.v4l-utils}/bin/v4l2-ctl -d /dev/video0 -c power_line_frequency=1 || true
+    for sysdev in /sys/class/video4linux/video*; do
+      [ -r "$sysdev/index" ] || continue
+      read -r idx < "$sysdev/index" || continue
+      if [ "$idx" = "0" ]; then
+        dev="/dev/''${sysdev##*/}"
+        [ -c "$dev" ] && ${pkgs.v4l-utils}/bin/v4l2-ctl -d "$dev" -c power_line_frequency=1 || true
+      fi
+    done
   '';
 }
