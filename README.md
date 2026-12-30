@@ -79,12 +79,14 @@ The easiest way to install this setup on a new machine is from an existing basic
    ```
 3. **Update the machine-specific settings before building:**
    - [flake.nix](flake.nix) - change `username`, `fullName`, and `email` under `hosts.nixos`.
-   - [hosts/nixos/storage.nix](hosts/nixos/storage.nix) - replace with your own extra mounts/subvolumes, or remove `./storage.nix` from [hosts/nixos/default.nix](hosts/nixos/default.nix) (leaving the hardcoded UUIDs will cause boot to fail).
+   - [modules/nixos/base/default.nix](modules/nixos/base/default.nix) - update `time.timeZone` (currently `"Africa/Cairo"`).
+   - [hosts/nixos/storage.nix](hosts/nixos/storage.nix) - replace with your own extra mounts/subvolumes, or remove `./storage.nix` from [hosts/nixos/default.nix](hosts/nixos/default.nix) (leaving the hardcoded UUIDs will cause boot to fail; if removed, also update the `~/Music` symlink in [modules/home/services/mpd.nix](modules/home/services/mpd.nix)).
    - [hosts/nixos/boot.nix](hosts/nixos/boot.nix) - check `efiSysMountPoint = "/boot/efi"`. Standard NixOS installs mount EFI at `/boot`, so update it to match your `hardware-configuration.nix`.
    - [hosts/nixos/default.nix](hosts/nixos/default.nix) - adjust `my.hardware.intel.enable` if reusing on non-Intel hardware.
    - [hosts/nixos/hardware/nvidia.nix](hosts/nixos/hardware/nvidia.nix) - update `intelBusId` and `nvidiaBusId` (`lspci`), or remove `./hardware/nvidia.nix` from [hosts/nixos/default.nix](hosts/nixos/default.nix) if you don't have hybrid Intel + NVIDIA graphics (automatically disables `nvidia-container-toolkit` in [podman.nix](modules/nixos/services/podman.nix)).
-   - [hosts/nixos/hardware/asus.nix](hosts/nixos/hardware/asus.nix) - remove from [hosts/nixos/default.nix](hosts/nixos/default.nix) if not on an ASUS laptop (it blacklists the `mt7921e` Wi-Fi driver and sets `my.hardware.asus.enable = true`; removing it automatically disables the PipeWire ALC256 override and ASUS Aura/profile scripts).
-   - [config/noctalia/config.toml](config/noctalia/config.toml) & [modules/home/desktop/niri/config.kdl](modules/home/desktop/niri/config.kdl) - replace `eDP-1` with your monitor output name (`niri msg outputs`), and update the wallpaper/avatar paths under `~/Pictures/`.
+   - [hosts/nixos/hardware/asus.nix](hosts/nixos/hardware/asus.nix) - remove from [hosts/nixos/default.nix](hosts/nixos/default.nix) if not on an ASUS laptop (it blacklists the `mt7921e` Wi-Fi driver and sets `my.hardware.asus.enable = true`; removing it automatically disables `perfmode`, the PipeWire ALC256 override, and ASUS Aura/profile scripts).
+   - [config/noctalia/config.toml](config/noctalia/config.toml) & [modules/home/desktop/niri/config.kdl](modules/home/desktop/niri/config.kdl) - replace `eDP-1` with your monitor output name (`niri msg outputs`), adjust the keyboard layout (`us,ara`), and update the wallpaper/avatar paths under `~/Pictures/`.
+   - [modules/home/programs/vcs.nix](modules/home/programs/vcs.nix) - Git/Jujutsu SSH signing expects `~/.ssh/id_ed25519.pub` for GitHub commits (generate an SSH key or disable signing before committing to GitHub repos).
 4. **Build and switch** (pass `--accept-flake-config` on the first build so Nix uses the Cachix caches from `flake.nix` before your system config enables them):
    ```bash
    sudo nixos-rebuild switch --flake .#nixos --accept-flake-config
