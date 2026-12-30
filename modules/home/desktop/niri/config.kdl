@@ -1,6 +1,6 @@
 include "theme.kdl"
 include "animations.kdl"
-include "noctalia.kdl"
+include optional=true "noctalia.kdl"
 include "binds.kdl"
 
 input {

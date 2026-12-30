@@ -3,7 +3,6 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
-  makeWrapper,
   alsa-lib,
   libxkbcommon,
   wayland,
@@ -12,11 +11,10 @@
   libxcursor,
   libxi,
   libxrandr,
-  raise-or-run,
   pipewire,
+  wrapRaiseOrRun,
 }:
 let
-  version = "0.23.0";
   runtimeLibs = [
     alsa-lib
     libxkbcommon
@@ -28,51 +26,52 @@ let
     libxrandr
     pipewire
   ];
-in
-stdenv.mkDerivation {
-  pname = "zapfast";
-  inherit version;
 
-  src = fetchurl {
-    url = "https://github.com/crmne/zapfast/releases/download/v${version}/zapfast-v${version}-x86_64-unknown-linux-gnu.tar.gz";
-    hash = "sha256-ToRuRCnt28fbimqdb9Roi8sunGuiublTBb9oJRQmXKA=";
-  };
+  zapfastUnwrapped = stdenv.mkDerivation (finalAttrs: {
+    pname = "zapfast";
+    version = "0.23.0";
 
-  nativeBuildInputs = [
-    autoPatchelfHook
-    makeWrapper
-  ];
+    src = fetchurl {
+      url = "https://github.com/crmne/zapfast/releases/download/v${finalAttrs.version}/zapfast-v${finalAttrs.version}-x86_64-unknown-linux-gnu.tar.gz";
+      hash = "sha256-ToRuRCnt28fbimqdb9Roi8sunGuiublTBb9oJRQmXKA=";
+    };
 
-  buildInputs = [
-    stdenv.cc.cc.lib
-    alsa-lib
-    pipewire
-  ];
-
-  installPhase = ''
-    runHook preInstall
-
-    install -Dm755 zapfast $out/bin/.zapfast-unwrapped
-    install -Dm644 packaging/applications/zapfast.desktop $out/share/applications/zapfast.desktop
-    install -Dm644 packaging/icons/zapfast.svg $out/share/icons/hicolor/scalable/apps/zapfast.svg
-
-    wrapProgram $out/bin/.zapfast-unwrapped \
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs}
-
-    printf '#!/usr/bin/env bash\nif [ "$#" -gt 0 ]; then\n  exec "%s/bin/.zapfast-unwrapped" "$@"\nfi\nexec %s --close zapfast "%s/bin/.zapfast-unwrapped"\n' "$out" "${raise-or-run}/bin/raise-or-run" "$out" > $out/bin/zapfast
-    chmod +x $out/bin/zapfast
-
-    runHook postInstall
-  '';
-
-  meta = {
-    description = "Fast native WhatsApp client";
-    homepage = "https://zapfast.rocks";
-    license = with lib.licenses; [
-      mit
-      gpl2Only
+    nativeBuildInputs = [
+      autoPatchelfHook
     ];
-    mainProgram = "zapfast";
-    platforms = [ "x86_64-linux" ];
-  };
+
+    buildInputs = [
+      stdenv.cc.cc.lib
+      alsa-lib
+      pipewire
+    ];
+
+    runtimeDependencies = runtimeLibs;
+
+    installPhase = ''
+      runHook preInstall
+
+      install -Dm755 zapfast $out/bin/zapfast
+      install -Dm644 packaging/applications/zapfast.desktop $out/share/applications/zapfast.desktop
+      install -Dm644 packaging/icons/zapfast.svg $out/share/icons/hicolor/scalable/apps/zapfast.svg
+
+      runHook postInstall
+    '';
+
+    meta = {
+      description = "Fast native WhatsApp client";
+      homepage = "https://zapfast.rocks";
+      license = with lib.licenses; [
+        mit
+        gpl2Only
+      ];
+      mainProgram = "zapfast";
+      platforms = [ "x86_64-linux" ];
+    };
+  });
+in
+wrapRaiseOrRun {
+  name = "zapfast";
+  pkg = zapfastUnwrapped;
+  raiseOrRunArgs = [ "--close" ];
 }

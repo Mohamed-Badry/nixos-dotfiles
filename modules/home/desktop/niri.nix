@@ -6,41 +6,45 @@
   ...
 }:
 {
-  home.packages = [
-    # compositor tools
-    pkgs.brightnessctl
-    pkgs.hyprpicker
-    pkgs.jq
-    pkgs.playerctl
-    inputs.niri-float-sticky.packages.${pkgs.stdenv.hostPlatform.system}.default
+  home = {
+    packages = [
+      # compositor tools
+      pkgs.brightnessctl
+      pkgs.hyprpicker
+      pkgs.jq
+      pkgs.playerctl
+      inputs.niri-float-sticky.packages.${pkgs.stdenv.hostPlatform.system}.default
 
-    # niri scripts
-    pkgs.myPkgs.autostart-apps
-    pkgs.myPkgs.focus-zen
-    pkgs.myPkgs.niri-maximize-or-unfloat
-    pkgs.myPkgs.niri-privacy
-    pkgs.myPkgs.raise-or-run
-    pkgs.myPkgs.screenshot-snip
-    pkgs.myPkgs.smart-playerctl
-    pkgs.myPkgs.toggle-scratchpad
-  ]
-  ++ lib.optionals osConfig.my.hardware.asus.enable [
-    # asus controls
-    pkgs.myPkgs.asus-control
-  ];
+      # niri scripts
+      pkgs.myPkgs.autostart-apps
+      pkgs.myPkgs.focus-zen
+      pkgs.myPkgs.niri-maximize-or-unfloat
+      pkgs.myPkgs.niri-privacy
+      pkgs.myPkgs.raise-or-run
+      pkgs.myPkgs.screenshot-snip
+      pkgs.myPkgs.smart-playerctl
+      pkgs.myPkgs.toggle-scratchpad
+    ]
+    ++ lib.optionals osConfig.my.hardware.asus.enable [
+      # asus controls
+      pkgs.myPkgs.asus-control
+    ];
 
-  home.activation.seedNiriNoctaliaKdl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if [ ! -f "$HOME/.config/niri/noctalia.kdl" ]; then
-      mkdir -p "$HOME/.config/niri"
-      touch "$HOME/.config/niri/noctalia.kdl"
-    fi
-  '';
+    activation = {
+      seedNiriNoctaliaKdl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        if [ ! -f "$HOME/.config/niri/noctalia.kdl" ]; then
+          mkdir -p "$HOME/.config/niri"
+          touch "$HOME/.config/niri/noctalia.kdl"
+        fi
+      '';
 
-  home.activation.seedNiriPrivacyKdl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if [ ! -f "$HOME/.config/niri/privacy.kdl" ]; then
-      ${pkgs.myPkgs.niri-privacy}/bin/niri-privacy init
-    fi
-  '';
+      seedNiriPrivacyKdl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        if [ ! -f "$HOME/.config/niri/privacy.kdl" ]; then
+          ${pkgs.myPkgs.niri-privacy}/bin/niri-privacy init
+        fi
+      '';
+    };
+  };
 
   xdg.configFile = {
     "niri/config.kdl".source = ./niri/config.kdl;

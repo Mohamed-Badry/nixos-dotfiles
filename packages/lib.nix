@@ -60,6 +60,7 @@
     symlinkJoin {
       inherit name;
       paths = [ pkg ];
+      meta = pkg.meta or { };
       postBuild = ''
         rm -f "$out/bin/${binName}"
         cp "${wrapper}/bin/${binName}" "$out/bin/${binName}"

@@ -86,11 +86,13 @@
           };
         in
         nixpkgs.lib.nixosSystem {
-          inherit system;
           specialArgs = commonArgs;
           modules = [
             {
-              nixpkgs.overlays = [ (import ./overlays) ];
+              nixpkgs = {
+                hostPlatform = system;
+                overlays = [ (import ./overlays) ];
+              };
             }
             ./hosts/${hostname}
             ./modules/nixos

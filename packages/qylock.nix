@@ -2,7 +2,6 @@
   lib,
   stdenvNoCC,
   fetchgit,
-  runCommand,
   makeWrapper,
   gst_all_1,
   kdePackages,
@@ -21,11 +20,6 @@ let
     ];
     hash = "sha256-CHDVHvXI5uO546+jr94uWFUXH5b2S22PVYWXFhOCw48=";
   };
-
-  swordVideo = runCommand "sword-lockscreen-video.mp4" { } ''
-    mkdir -p $out
-    cp ${../assets/sddm/sword-4k.mp4} $out/bg.mp4
-  '';
 
   backgroundVideoQml = ''
     import QtQuick
@@ -80,8 +74,6 @@ let
     kdePackages.qtmultimedia
     kdePackages.qtsvg
   ];
-in
-rec {
   sddmTheme = stdenvNoCC.mkDerivation {
     pname = "qylock-sddm-themes";
     version = "f6561e2c";
@@ -91,14 +83,22 @@ rec {
       mkdir -p $out/share/sddm/themes
       cp -r themes/. $out/share/sddm/themes/
       rm -f $out/share/sddm/themes/sword/bg.mp4
-      ln -s ${swordVideo}/bg.mp4 $out/share/sddm/themes/sword/bg.mp4
+      ln -s ${../assets/sddm/sword-4k.mp4} $out/share/sddm/themes/sword/bg.mp4
       cp ${../assets/sddm/bg.jpg} $out/share/sddm/themes/sword/bg.jpg
       cat > $out/share/sddm/themes/sword/BackgroundVideo.qml <<'QML'
       ${backgroundVideoQml}
       QML
     '';
     passthru = { inherit gstreamerPlugins; };
+    meta = {
+      description = "Qylock SDDM theme with custom sword background";
+      homepage = "https://github.com/Darkkal44/qylock";
+      platforms = lib.platforms.linux;
+    };
   };
+in
+{
+  inherit sddmTheme;
 
   lock = stdenvNoCC.mkDerivation {
     pname = "qylock-lock";
@@ -149,5 +149,11 @@ rec {
       fi' \
                       'export QS_THEME_PATH="$QYLOCK_THEMES_ROOT/$QS_THEME"'
     '';
+    meta = {
+      description = "Qylock Quickshell Wayland lockscreen";
+      homepage = "https://github.com/Darkkal44/qylock";
+      platforms = lib.platforms.linux;
+      mainProgram = "qylock-lock";
+    };
   };
 }

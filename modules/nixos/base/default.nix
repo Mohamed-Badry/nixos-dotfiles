@@ -64,6 +64,7 @@
         shells.rust.inputDerivation
         shells.python.inputDerivation
         shells.typst.inputDerivation
+        shells.web.inputDerivation
       ];
   };
 

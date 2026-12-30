@@ -1,4 +1,8 @@
-{ stdenv, fetchzip }:
+{
+  lib,
+  stdenv,
+  fetchzip,
+}:
 stdenv.mkDerivation {
   pname = "perfmode";
   version = "2026-02-25";
@@ -9,4 +13,11 @@ stdenv.mkDerivation {
   };
 
   makeFlags = [ "PREFIX=$(out)" ];
+
+  meta = {
+    description = "Manage fan, thermal, and platform profiles on ASUS laptops";
+    homepage = "https://codeberg.org/icebarf/perfmode";
+    platforms = lib.platforms.linux;
+    mainProgram = "perfmode";
+  };
 }

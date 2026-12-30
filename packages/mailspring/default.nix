@@ -47,13 +47,13 @@
 let
   # Pinned to the prebuilt 1.26.2 .deb with upstream's bundled Electron because
   # nixpkgs 26.11 runs mailspring 1.26.2 on electron_44, which crashes and burns CPU.
-  mailspringPinned = stdenv.mkDerivation rec {
+  mailspringPinned = stdenv.mkDerivation (finalAttrs: {
     pname = "mailspring";
     version = "1.26.2";
 
     src = fetchurl {
-      url = "https://github.com/Foundry376/Mailspring/releases/download/${version}/mailspring-${version}-amd64.deb";
-      sha256 = "70ed33b703b900fc5790a57a10204c02e67979a6eb74f4bc422fcaa9252c5e2c";
+      url = "https://github.com/Foundry376/Mailspring/releases/download/${finalAttrs.version}/mailspring-${finalAttrs.version}-amd64.deb";
+      hash = "sha256-cO0ztwO5APxXkKV6ECBMAuZ5eabrdPS8Qi/KqSUsXiw=";
     };
 
     nativeBuildInputs = [
@@ -145,7 +145,7 @@ let
       platforms = [ "x86_64-linux" ];
       mainProgram = "mailspring";
     };
-  };
+  });
 in
 wrapRaiseOrRun {
   name = "mailspring";
