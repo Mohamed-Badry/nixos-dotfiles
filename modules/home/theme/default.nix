@@ -32,19 +32,32 @@
     };
   };
 
-  home.pointerCursor = {
-    enable = true;
-    package = pkgs.bibata-cursors;
-    name = "Bibata-Modern-Classic";
-    size = 24;
-    gtk.enable = true;
-    x11.enable = true;
-  };
-
   dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
-  home.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
+  home = {
+    packages = [
+      pkgs.qt6.qtsvg
+      pkgs.qt6.qtimageformats
+      pkgs.qt6Packages.qt6ct
+      pkgs.libsForQt5.qt5ct
+      pkgs.kdePackages.breeze
+      pkgs.rose-pine-kvantum
+      pkgs.kdePackages.qtstyleplugin-kvantum
+      pkgs.libsForQt5.qtstyleplugin-kvantum
+    ];
+
+    pointerCursor = {
+      enable = true;
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Classic";
+      size = 24;
+      gtk.enable = true;
+      x11.enable = true;
+    };
+
+    sessionVariables = {
+      QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
+    };
   };
 
   xdg.configFile = {

@@ -34,4 +34,4 @@ matches:
 
   # hidden forced rtl symbol
   - trigger: ":rtl"
-    replace: "؜"
+    replace: "\u061C"

@@ -1,19 +1,66 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 {
-  home.file = {
-    ".inputrc".source = ../../../config/shell/inputrc;
+  home = {
+    sessionVariables = {
+      BUN_INSTALL = "${config.home.homeDirectory}/.bun";
+    };
 
-    # Brush-specific interactive settings (sourced automatically after ~/.bashrc).
-    # Reedline already accepts full history hints at EOL on Right / Ctrl+F and
-    # word-by-word on Alt+F / Alt+Right / Ctrl+Right without overriding mid-line
-    # movement. Keep Brush-only overrides here so standard Bash stays clean.
-    ".brushrc".text = ''
-      # Brush-only interactive overrides (sourced after ~/.bashrc).
-      shopt -s nocaseglob
+    file = {
+      ".inputrc".source = ../../../config/shell/inputrc;
+
+      # Brush-specific interactive settings (sourced automatically after ~/.bashrc).
+      # Reedline already accepts full history hints at EOL on Right / Ctrl+F and
+      # word-by-word on Alt+F / Alt+Right / Ctrl+Right without overriding mid-line
+      # movement. Keep Brush-only overrides here so standard Bash stays clean.
+      ".brushrc".text = ''
+        # Brush-only interactive overrides (sourced after ~/.bashrc).
+        shopt -s nocaseglob
+      '';
+    };
+
+    activation.setupStarshipConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      starship_src="${../../../config/terminal/starship.toml}"
+      starship_dst="$HOME/.config/starship.toml"
+      run mkdir -p "$HOME/.config"
+      if [[ -v DRY_RUN ]]; then
+        echo "Would sync $starship_dst from $starship_src (preserving Noctalia palette block)"
+      else
+        (
+          tmp="$(mktemp "$HOME/.config/starship.toml.XXXXXX")"
+          trap 'rm -f "$tmp"' EXIT
+          if [ -f "$starship_dst" ] \
+            && ${pkgs.gnugrep}/bin/grep -Fq '# >>> NOCTALIA STARSHIP PALETTE >>>' "$starship_dst" \
+            && ${pkgs.gnugrep}/bin/grep -Fq '# <<< NOCTALIA STARSHIP PALETTE <<<' "$starship_dst"; then
+            ${pkgs.gawk}/bin/awk '
+              BEGIN {
+                s = "# >>> NOCTALIA STARSHIP PALETTE >>>"
+                e = "# <<< NOCTALIA STARSHIP PALETTE <<<"
+              }
+              NR == FNR {
+                if ($0 == s) { in_pal = 1; pal = $0 "\n"; next }
+                if (in_pal) {
+                  pal = pal $0 "\n"
+                  if ($0 == e) { in_pal = 0; has_pal = 1 }
+                }
+                next
+              }
+              has_pal && $0 == s { printf "%s", pal; skip = 1; next }
+              skip { if ($0 == e) skip = 0; next }
+              { print }
+            ' "$starship_dst" "$starship_src" > "$tmp"
+          else
+            cp "$starship_src" "$tmp"
+          fi
+          chmod 0644 "$tmp"
+          mv -f "$tmp" "$starship_dst"
+          trap - EXIT
+        )
+      fi
     '';
   };
 
@@ -43,10 +90,10 @@
         zj = "zellij";
         chafa = "chafa -f kitty";
         cat = "bat --no-pager";
-        ls = "eza --icons=always";
-        ll = "eza -alF --icons=always";
-        la = "eza -a --icons=always";
-        tree = "eza --tree --icons=always";
+        ls = "eza --icons=auto";
+        ll = "eza -alF --icons=auto";
+        la = "eza -a --icons=auto";
+        tree = "eza --tree --icons=auto";
         rm = "rm -iv";
         cp = "cp -i";
         mv = "mv -i";
@@ -267,7 +314,7 @@
         __on_pwd_change() {
           if [[ "$PWD" != "$__last_pwd" ]]; then
             __last_pwd="$PWD"
-            eza --icons=always
+            eza --icons=auto
           fi
         }
         if [[ "''${PROMPT_COMMAND:-}" != *"__on_pwd_change"* ]]; then
@@ -307,13 +354,6 @@
       };
     };
   };
-
-  home.activation.setupStarshipConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    mkdir -p "$HOME/.config"
-    rm -f "$HOME/.config/starship.toml"
-    cp -f ${../../../config/terminal/starship.toml} "$HOME/.config/starship.toml"
-    chmod 0644 "$HOME/.config/starship.toml"
-  '';
 
   xdg.configFile = {
     "fastfetch/config.jsonc".source = config.lib.my.dotfile "fastfetch/config.jsonc";

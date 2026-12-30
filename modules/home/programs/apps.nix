@@ -68,15 +68,7 @@
       pkgs.bzip2
       pkgs.zstd
 
-      # qt & keyring
-      pkgs.qt6.qtsvg
-      pkgs.qt6.qtimageformats
-      pkgs.qt6Packages.qt6ct
-      pkgs.libsForQt5.qt5ct
-      pkgs.kdePackages.breeze
-      pkgs.rose-pine-kvantum
-      pkgs.kdePackages.qtstyleplugin-kvantum
-      pkgs.libsForQt5.qtstyleplugin-kvantum
+      # keyring
       pkgs.seahorse
       pkgs.libsecret
     ];
@@ -87,16 +79,18 @@
     };
 
     activation.installMailspringTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      mkdir -p "$HOME/.config/Mailspring/packages/Catppuccin-Mocha/"
-      cp -rf ${
+      theme_dir="$HOME/.config/Mailspring/packages/Catppuccin-Mocha"
+      run mkdir -p "$HOME/.config/Mailspring/packages"
+      run rm -rf "$theme_dir"
+      run cp -r ${
         pkgs.fetchFromGitHub {
           owner = "catppuccin";
           repo = "mailspring";
           rev = "5c4e860812950759ba1af1bf144871a0828a44cd";
           hash = "sha256-FoJhgmiuHsKrZ24rc8kPJMi6fqL6CMdH7u+keLOuBvI=";
         }
-      }/src/Catppuccin-Mocha/* "$HOME/.config/Mailspring/packages/Catppuccin-Mocha/"
-      chmod -R u+w "$HOME/.config/Mailspring/packages/Catppuccin-Mocha"
+      }/src/Catppuccin-Mocha "$theme_dir"
+      run chmod -R u+w "$theme_dir"
     '';
   };
 

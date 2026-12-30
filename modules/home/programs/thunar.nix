@@ -206,15 +206,30 @@ in
     accels="$HOME/.config/Thunar/accels.scm"
     accel_path="<Actions>/ThunarActions/uca-action-paste-clipboard-image"
     accel_line="(gtk_accel_path \"$accel_path\" \"<Primary><Shift>v\")"
-    mkdir -p "$(dirname "$accels")"
-    if [ ! -f "$accels" ]; then
-      printf '%s\n' "$accel_line" > "$accels"
+    run mkdir -p "$(dirname "$accels")"
+    if [[ -v DRY_RUN ]]; then
+      echo "Would ensure $accel_path binding in $accels"
+    elif [ ! -f "$accels" ]; then
+      (
+        tmp="$(mktemp "$accels.XXXXXX")"
+        trap 'rm -f "$tmp"' EXIT
+        printf '%s\n' "$accel_line" > "$tmp"
+        chmod 0644 "$tmp"
+        mv -f "$tmp" "$accels"
+        trap - EXIT
+      )
     elif ! ${pkgs.gnugrep}/bin/grep -Eq "^[[:space:]]*\(gtk_accel_path \"$accel_path\"" "$accels"; then
-      {
-        ${pkgs.gnugrep}/bin/grep -Fv "$accel_path" "$accels" || true
-        printf '%s\n' "$accel_line"
-      } > "$accels.tmp"
-      mv "$accels.tmp" "$accels"
+      (
+        tmp="$(mktemp "$accels.XXXXXX")"
+        trap 'rm -f "$tmp"' EXIT
+        {
+          ${pkgs.gnugrep}/bin/grep -Fv "$accel_path" "$accels" || true
+          printf '%s\n' "$accel_line"
+        } > "$tmp"
+        chmod --reference="$accels" "$tmp" 2>/dev/null || chmod 0644 "$tmp"
+        mv -f "$tmp" "$accels"
+        trap - EXIT
+      )
     fi
   '';
 

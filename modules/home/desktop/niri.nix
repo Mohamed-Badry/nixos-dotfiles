@@ -33,14 +33,14 @@
     activation = {
       seedNiriNoctaliaKdl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         if [ ! -f "$HOME/.config/niri/noctalia.kdl" ]; then
-          mkdir -p "$HOME/.config/niri"
-          touch "$HOME/.config/niri/noctalia.kdl"
+          run mkdir -p "$HOME/.config/niri"
+          run touch "$HOME/.config/niri/noctalia.kdl"
         fi
       '';
 
       seedNiriPrivacyKdl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         if [ ! -f "$HOME/.config/niri/privacy.kdl" ]; then
-          ${pkgs.myPkgs.niri-privacy}/bin/niri-privacy init
+          run ${pkgs.myPkgs.niri-privacy}/bin/niri-privacy init
         fi
       '';
     };

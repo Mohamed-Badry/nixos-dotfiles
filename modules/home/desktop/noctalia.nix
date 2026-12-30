@@ -95,14 +95,14 @@ in
   };
 
   home.activation.seedNoctaliaConfigs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    mkdir -p "$HOME/.config/gtk-3.0"
+    run mkdir -p "$HOME/.config/gtk-3.0"
     if [ ! -f "$HOME/.config/gtk-3.0/noctalia.css" ]; then
-      touch "$HOME/.config/gtk-3.0/noctalia.css"
+      run touch "$HOME/.config/gtk-3.0/noctalia.css"
     fi
-    mkdir -p "$HOME/.config/sioyek"
+    run mkdir -p "$HOME/.config/sioyek"
     if [ ! -f "$HOME/.config/sioyek/prefs_user.config" ]; then
-      touch "$HOME/.config/sioyek/prefs_user.config"
+      run touch "$HOME/.config/sioyek/prefs_user.config"
     fi
-    mkdir -p "$HOME/.config/zapfast"
+    run mkdir -p "$HOME/.config/zapfast"
   '';
 }
