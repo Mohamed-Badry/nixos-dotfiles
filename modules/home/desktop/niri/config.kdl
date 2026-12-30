@@ -17,7 +17,6 @@ input {
 
 layout {
     gaps 12
-    center-focused-column "on-overflow"
     background-color "transparent"
     default-column-width {
         proportion 0.5
@@ -151,5 +150,6 @@ window-rule {
     open-focused false
 }
 
+include optional=true "center.kdl"
 include optional=true "privacy.kdl"
 

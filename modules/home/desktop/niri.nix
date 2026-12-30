@@ -18,6 +18,7 @@
       # niri scripts
       pkgs.myPkgs.autostart-apps
       pkgs.myPkgs.focus-zen
+      pkgs.myPkgs.niri-center
       pkgs.myPkgs.niri-maximize-or-unfloat
       pkgs.myPkgs.niri-privacy
       pkgs.myPkgs.raise-or-run
@@ -35,6 +36,12 @@
         if [ ! -f "$HOME/.config/niri/noctalia.kdl" ]; then
           run mkdir -p "$HOME/.config/niri"
           run touch "$HOME/.config/niri/noctalia.kdl"
+        fi
+      '';
+
+      seedNiriCenterKdl = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        if [ ! -f "$HOME/.config/niri/center.kdl" ]; then
+          run ${pkgs.myPkgs.niri-center}/bin/niri-center init
         fi
       '';
 

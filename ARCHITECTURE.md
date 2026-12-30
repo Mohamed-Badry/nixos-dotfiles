@@ -48,6 +48,7 @@ Where things live in this repo, plus custom tweaks and non-default behaviors wor
 │       ├── helix-wrapped.nix            direnv-aware Helix wrapper
 │       ├── launch-zen-vesktop.nix       opens Zen + Vesktop together
 │       ├── mic-calibrate.nix            sets hardware & noise-cancelled PipeWire mic volumes
+│       ├── niri-center.nix              toggles single/focused column centering live
 │       ├── niri-maximize-or-unfloat.nix unfloats if needed and maximizes column
 │       ├── niri-privacy.nix             toggles comms screencast hiding & unfocused dim
 │       ├── raise-or-run.nix             focus/minimize toggle helper for app scripts

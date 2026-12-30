@@ -1,5 +1,4 @@
-layout {  
-    always-center-single-column
+layout {
     focus-ring {
         width 2
         active-color "#c4a7e7"

@@ -100,7 +100,8 @@ binds {
     Mod+Shift+Y hotkey-overlay-title="Switch Focus (Floating / Tiling)" { switch-focus-between-floating-and-tiling; }
     Mod+P hotkey-overlay-title="Toggle Sticky Floating Window" { spawn "niri-float-sticky" "toggle"; }
     Mod+Shift+P hotkey-overlay-title="Toggle Privacy Mode (Comms)" { spawn "niri-privacy" "toggle"; }
-    Mod+Backslash hotkey-overlay-title="Center Column" { center-column; }
+    Mod+Backslash hotkey-overlay-title="Toggle Center Lock" { spawn "niri-center" "toggle"; }
+    Mod+Shift+Backslash hotkey-overlay-title="Center Column (Once)" { center-column; }
     Mod+Ctrl+Backslash hotkey-overlay-title="Center Visible Columns" { center-visible-columns; }
 
     // #"Mouse"
@@ -119,7 +120,6 @@ binds {
     Mod+Ctrl+Shift+WheelScrollDown cooldown-ms=150 hotkey-overlay-title="Move Column to Workspace Down" { move-column-to-workspace-down; }
     Mod+Ctrl+Shift+WheelScrollUp cooldown-ms=150 hotkey-overlay-title="Move Column to Workspace Up" { move-column-to-workspace-up; }
 
-    Mod+MouseMiddle hotkey-overlay-title="Center Column" { center-column; }
     Mod+MouseForward hotkey-overlay-title="Focus Column Right" { focus-column-right; }
     Mod+MouseBack hotkey-overlay-title="Focus Column Left" { focus-column-left; }
     Mod+Shift+MouseForward hotkey-overlay-title="Move Column Right" { move-column-right; }

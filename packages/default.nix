@@ -41,6 +41,7 @@ in
   helix-wrapped = callPackage ./scripts/helix-wrapped.nix { };
   yt-dlp-wrapped = callPackage ./scripts/yt-dlp-wrapped.nix { };
   asus-control = callPackage ./scripts/asus { };
+  niri-center = callPackage ./scripts/niri-center.nix { };
   niri-maximize-or-unfloat = callPackage ./scripts/niri-maximize-or-unfloat.nix { };
   niri-privacy = callPackage ./scripts/niri-privacy.nix { };
   screenshot-snip = callPackage ./scripts/screenshot-snip.nix { };
