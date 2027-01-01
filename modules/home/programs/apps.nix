@@ -9,7 +9,18 @@
   home = {
     packages = [
       # browsers & chat
-      inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+      (inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+        wrapFirefox =
+          browser: args:
+          pkgs.wrapFirefox browser (
+            args
+            // {
+              extraPrefs = ''
+                defaultPref("widget.use-xdg-desktop-portal.file-picker", 1);
+              '';
+            }
+          );
+      })
       pkgs.myPkgs.launch-zen-vesktop
       pkgs.myPkgs.vesktop-wrapped
       pkgs.myPkgs.zapfast

@@ -4,6 +4,7 @@
   fetchurl,
   autoPatchelfHook,
   alsa-lib,
+  dbus,
   libxkbcommon,
   wayland,
   libGL,
@@ -17,6 +18,7 @@
 let
   runtimeLibs = [
     alsa-lib
+    dbus.lib
     libxkbcommon
     wayland
     libGL

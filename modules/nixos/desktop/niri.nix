@@ -52,7 +52,13 @@
     };
   };
 
-  programs.niri.enable = true;
+  programs.niri = {
+    enable = true;
+    # Route FileChooser to xdg-desktop-portal-gtk (~12 MiB, already resident)
+    # instead of D-Bus-activating Nautilus (~220-330 MiB) and colliding with
+    # Thunar on org.freedesktop.FileManager1.
+    useNautilus = false;
+  };
 
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
@@ -60,6 +66,9 @@
     QT_QPA_PLATFORM = "wayland";
     SDL_VIDEODRIVER = "wayland";
     HANDY_GDK_BACKEND = "wayland";
+    # Prevent GTK4 apps (file-roller, xdg-desktop-portal-gnome screencast picker)
+    # from probing Vulkan/nvidia_icd.json and waking the suspended NVIDIA dGPU.
+    GSK_RENDERER = "opengl";
   };
 
   fonts = {
@@ -87,13 +96,13 @@
           "gnome"
           "gtk"
         ];
+        "org.freedesktop.impl.portal.FileChooser" = "gtk";
       };
       niri = {
         default = [
           "gnome"
           "gtk"
         ];
-        "org.freedesktop.impl.portal.FileChooser" = [ "gnome" ];
       };
     };
   };
